@@ -1,20 +1,30 @@
 ---
 title: 'Java Maven Microservice Pipeline'
-description: 'CI/CD pipeline for Java Maven microservices with container builds, Helm deployments, and SonarQube quality gates.'
-tags: ['GitHub Actions', 'Java', 'Maven', 'Kubernetes', 'Helm']
+description: 'Reusable pipelines for Java Maven microservices on GitHub Actions and GitLab CI: build, scan, sign, promote and roll back.'
+tags: ['GitHub Actions', 'GitLab CI', 'Java', 'Kubernetes', 'Supply Chain Security']
 date: '2026-04-01'
-flow: ['Build', 'Test', 'SonarQube', 'Docker Build', 'Trivy Scan', 'Push to Registry', 'Helm Deploy']
+flow: ['Build', 'Scan', 'Push image', 'Deploy', 'Release', 'Promote']
 ---
 
 ## Overview
 
-Built a reusable CI/CD pipeline for Java Maven microservices, covering build, test, containerize, scan, and deploy to Kubernetes.
+Two reusable pipelines for Java Maven microservices, one on GitHub Actions and one on GitLab CI. A service adds a short file to its repository and gets the whole path from build to production.
 
-## Technical Highlights
+## On GitHub Actions
 
-- Maven build with dependency caching and parallel test execution
-- Container image builds with multi-stage Dockerfiles
-- SonarQube quality gates integrated into PR checks
-- Trivy container image scanning before registry push
-- Helm-based deployments to Kubernetes with environment promotion
-- Artifact versioning tied to Git tags and Maven release plugin
+- Maven builds with cached dependencies and SonarQube analysis
+- Images built with Jib, so a service needs no Dockerfile
+- Trivy scans the image before the push; Trivy and Qualys scan it again before production
+- The image that passed is the one that gets the release tag and moves up, never a rebuild
+- Each deploy is a pull request to the service's Helm chart, and production waits for a reviewer
+- Rollback sits in the same run: approve it, and the pipeline opens the revert
+
+## On GitLab CI
+
+- Optional image signing with Cosign and an AWS KMS key
+- Results of the code, dependency and image scans attached to the image as signed evidence
+- When signing is on, a normal release stops if the signature or the image scan result is missing
+
+## Role
+
+I wrote most of the GitHub Actions pipeline. The GitLab one is a team blueprint: I added the scan before the push, the signing and the evidence check.

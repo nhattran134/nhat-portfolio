@@ -1,33 +1,75 @@
 ---
-// A long-form page (blog post, project, blog list) on the kit: one section that grows with its text.
+// A long-form page (blog post, project, blog list) on the kit: a green title band, then the text.
 interface Props {
   back: { href: string; label: string };
   title: string;
   meta?: string;
   lead?: string;
+  flow?: string[];
 }
-const { back, title, meta, lead } = Astro.props;
+const { back, title, meta, lead, flow } = Astro.props;
 ---
 
 <section class="section article" aria-labelledby="article-h">
-  <div class="wrap">
-    <div class="measure stack-6">
+  <header class="article__head ground-brand">
+    <div class="wrap">
       <a class="link" href={back.href}>{back.label}</a>
-      {meta && <p class="t-label muted">{meta}</p>}
       <h1 id="article-h">{title}</h1>
-      {lead && <p class="t-lead">{lead}</p>}
-      <div class="article__body"><slot /></div>
+      <div class="grid article__sub">
+        {lead && <p class="t-lead span-7">{lead}</p>}
+        {meta && <p class="span-4 start-9">{meta}</p>}
+      </div>
+      {flow && (
+        <ol class="flow" aria-label="The steps, in order">
+          {flow.map((step) => <li>{step}</li>)}
+        </ol>
+      )}
     </div>
-  </div>
+  </header>
+  <div class="wrap article__body"><slot /></div>
 </section>
 
 <style is:global>
   /* sub-pages hold long text: the section grows with it instead of one fixed screen */
-  main > section.article { height: auto; min-height: 100svh; padding-top: calc(var(--nav) + var(--hgap)); }
-  .article h1 { font: var(--display-weight) var(--t-h2) / 1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
-  .article__body { line-height: 1.7; }
-  .article__body h2 { font: var(--display-weight) var(--t-h3) / 1.2 var(--font-display); margin: var(--s-7) 0 var(--s-4); }
-  .article__body ul { padding-left: var(--s-5); }
-  .article__body li + li { margin-top: var(--s-2); }
+  main > section.article { height: auto; min-height: 100svh; padding-top: 0; }
+  main > section.article > .wrap { height: auto; display: block; }
+  .article__head { padding: calc(var(--nav) + var(--hgap)) 0 var(--s-8); }
+  .article h1 { line-height: .98; letter-spacing: var(--display-tracking-xl); max-width: 16ch; margin: var(--s-6) 0; }
+  .article__sub { align-items: end; }
+  .article__sub p { max-width: 60ch; font-weight: 500; }
+  /* the project's own pipeline, drawn from its steps: one bar, each step pointing into the next */
+  .flow { display: flex; margin-top: var(--s-7); padding: 0; list-style: none; --tip: 18px; }
+  .flow > li { flex: 1 1 0; display: flex; align-items: center; min-height: 72px; padding: var(--s-3) var(--s-4) var(--s-3) calc(var(--tip) + var(--s-4));
+    margin-left: calc(var(--s-1) - var(--tip)); background: var(--p-bg); color: var(--p-ink); font-weight: 500; line-height: 1.25;
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%); }
+  .flow > li:first-child { margin-left: 0; padding-left: var(--s-5); clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }
+  @media (max-width: 1023px) {
+    .article__sub { row-gap: var(--s-5); }
+    .flow { display: grid; gap: var(--s-1); }
+    .flow > li, .flow > li:first-child { min-height: 60px; margin: 0; padding: var(--s-2) var(--s-5) calc(var(--s-2) + 10px);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(var(--s-5) + 20px) calc(100% - 10px), calc(var(--s-5) + 10px) 100%, var(--s-5) calc(100% - 10px), 0 calc(100% - 10px)); }
+    .flow > li:last-child { padding-bottom: var(--s-2); min-height: 50px; clip-path: none; }
+  }
+  .article__body { padding-top: var(--s-8); line-height: 1.7; }
+  /* the text runs in one measure from the page's left line; headings hang wider than it */
+  .article__body > * { max-width: 68ch; }
+  .article__body h2 { font-size: var(--t-h2); line-height: 1.05; max-width: 20ch; margin: var(--s-9) 0 var(--s-5); }
+  .article__body > h2:first-child { margin-top: 0; }
+  .article__body h3 { font-size: var(--t-h3); margin: var(--s-7) 0 var(--s-3); }
+  .article__body p + p { margin-top: var(--s-4); }
+  .article__body :is(ul, ol):not(.rows) { padding-left: var(--s-5); margin-block: var(--s-4); }
+  .article__body ul:not(.rows) { list-style: square; }
+  .article__body ol { list-style: decimal; }
+  .article__body li::marker { color: var(--p-accent); font-weight: 700; }
+  .article__body li + li { margin-top: var(--s-3); }
+  .article__body p a, .article__body li:not(.rows > li) a { text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .article__body pre { overflow-x: auto; padding: var(--s-5); border-radius: var(--r-md); background: var(--surface); font-size: var(--t-small); }
+  .article__body > .rows { max-width: none; }
+  .article__body .rows > li { padding-block: var(--s-6); }
+  .article__body .rows__name { font: var(--display-weight) var(--t-h2)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+  @media (max-width: 639px) {
+    .article__body .rows__name { font-size: 28px; line-height: 1.1; }
+    .article__body .rows > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
+    .article__body .rows__value { grid-area: auto; max-width: none; text-align: left; }
+  }
 </style>

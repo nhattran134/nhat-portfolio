@@ -38,3 +38,15 @@ The user sends `/sso aws` or `/sso gitlab` in a one-to-one chat. AWS signs in wi
 ## Adding a system
 
 When the system's sign-in type already exists, onboarding is three steps: register a public OAuth application with the smallest scopes, add a provider block to the issuer's configuration, and check `/sso` in Teams. A new kind of system adds an adapter with tests for owner mismatch, an owner-check outage, refresh and bad settings. A system that already accepts the user's Entra token needs no issuer at all.
+
+## Beyond agents
+
+The issuer now also serves [cloud dev boxes](/projects/cloud-dev-boxes), which have no user token to present. A box proves itself with its own service-account token, and the issuer looks up the owner in the cluster, never in the request.
+
+- **Model keys:** eight-hour LiteLLM keys that spend the owner's budget and cannot manage keys or users. Expired ones are cleaned up.
+- **GitLab tokens:** issued from the owner's own sign-in, so a push from the box is theirs.
+- **Access page:** administrators compare each person's profile with the access seen at their last sign-in, go to GitLab with the fix prepared, and revoke sessions.
+
+## Role
+
+Designed and built it. The Teams bot, gateway and agents around it are team work.

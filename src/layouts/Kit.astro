@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = 'Nathan Tran: CI/CD and release engineering in Ho Chi Minh City',
-  description = 'Platform engineer and release manager who builds GitHub Actions, Terraform and Kubernetes pipelines for enterprise teams on AWS, Azure and Google Cloud.',
+  description = 'Platform engineer and release manager who builds GitHub Actions, Terraform and Kubernetes pipelines for enterprise teams on AWS and Azure.',
   home = false,
 } = Astro.props;
 
@@ -57,11 +57,41 @@ const year = new Date().getFullYear();
   --font-display: "Funnel Display", system-ui, sans-serif;
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
   --display-tracking-xl: -0.04em;
-  --ly-scale: 0.98;
+  --t-h1: clamp(38px, 4.95vw + 18.7px, 90px);
+  --t-h2: clamp(34px, 2.86vw + 22.8px, 64px);
+  --t-h3: clamp(22px, .76vw + 19px, 30px);
 }
+/* the lit ground is the accent itself: green reads "passed" and "live" everywhere on the site, and it
+   takes whole areas (hero band, release stage, experience, page titles), never only a button */
+html[data-ground] {
+  --ground-bg: var(--p-accent); --ground-surface: color-mix(in oklab, var(--p-accent) 80%, var(--p-ink));
+  --ground-ink: var(--p-accent-ink); --ground-muted: color-mix(in oklab, var(--p-accent-ink) 82%, var(--p-accent));
+  --ground-accent: color-mix(in oklab, var(--p-accent) 72%, var(--p-accent-ink));
+}
+.ground-brand { --accent: var(--p-accent-ink); --accent-ink: var(--p-accent); }
+/* UI on any ground keeps the editor's own dark: never a grey mixed out of the panel under it */
+.ui-on-ground, .stage, .panel > .stage, .mo-pc__visual--lit {
+  --fx-bg: var(--p-bg); --fx-surface: var(--p-surface); --fx-ink: var(--p-ink); --fx-muted: var(--p-muted);
+  --fx-accent: var(--p-accent); --fx-accent-ink: var(--p-accent-ink);
+}
+/* the parts the browser draws */
+html { scrollbar-color: var(--p-surface) var(--p-bg); accent-color: var(--p-accent); }
+input, textarea, select { caret-color: var(--p-accent); }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.nav__logo { font-weight: 700; }
+/* a title that links: the arrow follows its last word when it wraps, the colour carries the hover */
+#top :is(.rows__name.link, h3 > .link) { display: inline-block; text-wrap: balance; background: none; text-decoration: none; transition: color var(--dur) var(--ease); }
+#top h3 > .link { font-weight: inherit; }
+#top :is(.rows__name.link, h3 > .link)::after { margin-left: .3em; }
+@media (hover: hover) { #top :is(.rows__name.link, h3 > .link):hover { color: var(--p-accent); } }
+/* the name fills the container's width */
+footer.closing .close__word { font-size: clamp(56px, 16.1vw, 234px); line-height: .9; overflow: visible; }
+/* on a phone the name stands on two lines, "Nathan" across the screen */
+@media (max-width: 639px) { footer.closing .close__word { width: min-content; white-space: normal; font-size: 25.5vw; padding-bottom: 18px; } }
+.footer__legal .socials a { justify-content: center; }
 /* under 360px the name, the main button and the menu need the mark's room in the bar */
 @media (max-width: 359px) { .nav__bar .nav__logo .mark { display: none; } }
 </style>
@@ -72,8 +102,8 @@ const year = new Date().getFullYear();
 </head>
 <body>
 <!-- type: software (a platform engineer whose subject is developer tooling and AI agent platforms)
-     deal: hero collage, nav nav-mega, close close-word head row without the name, footer footer-dark,
-     rhythm surface-pairs (#experience), buttons arrow, mark stack, type funnel, radius sharp, lit ground sky;
+     deal: hero collage set wide (the headline over a full-width band), nav nav-mega, close close-word, footer footer-dark,
+     rhythm brand-band (#experience), buttons arrow, mark stack, type funnel, radius sharp, lit ground the accent;
      colours from the Dracula editor theme through start.mjs brand (#282a36 ground, #44475a panels, #f8f8f2
      text, one accent: its green #50fa7b; its purple and pink stay out, the skill bans violet)
      effect: fluted-glass behind the hero art (the one [data-visual])
@@ -93,15 +123,17 @@ const year = new Date().getFullYear();
             <div class="menu-col span-3">
               <p class="t-label">Pipelines</p>
               <a href="/projects/bdo-crm-pipeline">Monorepo CI/CD<span>.NET, a version per component</span></a>
-              <a href="/projects/terraform-blueprint">Terraform pipeline<span>AWS, Azure and Google Cloud</span></a>
-              <a href="/projects/java-maven-pipeline">Java services<span>Maven to Kubernetes with Helm</span></a>
+              <a href="/projects/terraform-blueprint">Terraform pipeline<span>AWS and Azure, scanned and approved</span></a>
+              <a href="/projects/java-maven-pipeline">Java services<span>Scanned images, Maven to Kubernetes</span></a>
               <a href="/projects/aws-landing-zone">AWS landing zone<span>Accounts, guardrails, FinOps</span></a>
+              <a href="/projects/aws-cost-dashboard">AWS cost dashboard<span>Spend per account, savings, EKS</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">AI agents</p>
               <a href="/projects/governed-ai-agent-platform">Governed agent platform<span>Amazon EKS, 18 MCP tools</span></a>
               <a href="/projects/agent-platform-blueprint">Agent platform blueprint<span>Coding, user and ops agents</span></a>
               <a href="/projects/credential-issuer">Credential issuer<span>Per-user AWS and GitLab access</span></a>
+              <a href="/projects/cloud-dev-boxes">Cloud dev boxes<span>A sandbox per engineer on EKS</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="/projects/governed-ai-agent-platform">
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px" data-ui-still>
@@ -140,11 +172,11 @@ const year = new Date().getFullYear();
         <div><h2 id="close-h">Work with Nathan on your releases</h2><p class="t-lead">Consulting, contract or full-time, from Ho Chi Minh City.</p></div>
         <a class="btn btn--primary" href={to('brief')}>Send a brief<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
+      <p class="close__word" aria-hidden="true">Nathan Tran</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href={home ? '#top' : '/'}><span class="mark" data-mark="stack" aria-hidden="true"></span>Nathan Tran</a>
           <p class="footer__lede">Platform engineering and release management for teams on AWS, Azure and Google Cloud.</p>
         </div>
         <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href={to('services')}>What I build</a></li><li><a href={to('releases')}>Release steps</a></li></ul></div>

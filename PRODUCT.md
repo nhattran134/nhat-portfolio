@@ -32,16 +32,21 @@ A platform engineer who also owns the release process: pipeline architecture, cl
 - Title: Senior Platform Engineer & Release Manager.
 
 ## Evidence on Hand
-- Four project write-ups in `src/content/projects/`: monorepo .NET CI/CD pipeline, multi-cloud Terraform pipeline, AWS landing zone and FinOps, Java Maven microservice pipeline.
+- Nine project write-ups in `src/content/projects/`: .NET monorepo pipeline, Terraform pipeline, Java Maven pipeline, AWS landing zone and FinOps, AWS cost dashboard, governed AI agent platform, agent platform blueprint, credential issuer, cloud dev boxes. Facts last checked against the source repositories on 2026-12-22:
+  - .NET: 35 versioned components, 13 reusable workflows, 32 actions. He wrote almost all of it. Say "promotion path to production", not "in production", until he confirms a production release.
+  - Terraform: AWS and Azure only. A Google Cloud workflow exists only as a December 2025 test package, not in the shared blueprint, so do not claim it.
+  - Java: he wrote most of the GitHub Actions pipeline; the GitLab one is a team blueprint where he added the scan before the push, the signing and the evidence check.
+  - Cost dashboard and credential issuer: designed and built by him.
+  - Cloud dev boxes: his design and most of the build; non-production, two engineers. Claim only the isolation the project page lists.
 - Experience: Datum Consulting (Oct 2024 to present), FPT Software (2020 to 2024), in `src/components/Experience.astro`.
-- Stats on the current site, sourced from his CV per the April spec: 5+ years, 7 cloud certifications, 35+ CI/CD pipelines, 3 cloud platforms. Certifications listed in the spec: AWS SA Pro, AWS DevOps Pro, AWS Developer Associate, GCP Cloud Developer, GCP SA, MongoDB, PSM II.
+- Stats on the current site, sourced from his CV per the April spec: 5+ years, 5 AWS and Google Cloud certifications, 35 .NET components in one monorepo (the CV-era "35+ pipelines" counted these), 3 cloud platforms. Certifications listed in the spec: AWS SA Pro, AWS DevOps Pro, AWS Developer Associate, GCP Cloud Developer, GCP SA, MongoDB, PSM II.
 - AI agent platform work (Oct to Nov 2026, client unnamed on the site), from his own design artifacts:
   - Governed AI agent platform on Amazon EKS: kagent agents in Agent Substrate sandboxes, agentgateway in front of 18 MCP tool servers with JWT checks and per-namespace authorization, LiteLLM as the single model gateway with a Presidio PII guardrail, Bedrock over PrivateLink, Entra ID sign-in, Langfuse tracing. **Role: he designed it; the team built and rolled it out.**
   - Agent platform blueprint (reference architecture, not yet built): coding agents across GitHub, GitLab and Azure DevOps in per-task gVisor/Kata sandboxes that land changes only through pull requests and a merge queue; user-facing agents acting with the signed-in user's permissions; read-only scheduled DevOps agents; per-pull-request test environments with Argo CD.
   - Sandbox decision: Agent Substrate vs NVIDIA OpenShell for a client's knowledge-base agent (to become a blog post).
   - Never publish client names, cluster names or internal identifiers from these artifacts.
 - New service: AI agent platform engineering. Title stays Senior Platform Engineer & Release Manager.
-- One blog post (`hello-world`).
+- Two blog posts.
 - **No real testimonials.** The two files in `src/content/testimonials/` are unattributed placeholders: keep the collection, but don't show the section until real, attributed quotes exist. Never invent clients, quotes, logos or metrics.
 
 ## Product Principles
