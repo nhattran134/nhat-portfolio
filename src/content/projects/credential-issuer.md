@@ -13,9 +13,9 @@ When an agent's tool acts for a user, it needs that user's access to the system 
 ## A tool call, end to end
 
 1. The user asks an agent in a one-to-one Teams chat.
-2. The Teams bot swaps the Teams token for an Entra on-behalf-of token and sends the agent call through LiteLLM.
+2. The Teams bot swaps the Teams token for an Entra on-behalf-of token and sends it with the agent call.
 3. agentgateway checks the Entra signature, audience and app role; kagent starts the agent.
-4. The agent calls its tool directly and forwards the user's token, never a credential and never in the prompt.
+4. The agent calls its tool and forwards the user's token, never a credential and never in the prompt.
 5. The tool's shared issuer client asks the issuer for a credential, presenting the user's token and its own service-account token, and keeps the answer for a minute.
 6. The issuer runs its checks and opens the user's sealed grant with AWS KMS. For AWS it mints role credentials from IAM Identity Center; for GitLab it renews the access token when it is close to expiry. Either way it re-checks who owns the account every few minutes.
 7. The tool reads as the user, read-only AWS CLI or GET-only GitLab API, and returns only the result.
