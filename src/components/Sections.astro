@@ -18,13 +18,13 @@ const services = [
   ['Cloud landing zones', 'AWS Control Tower accounts, guardrails, networking and cost dashboards.'],
 ];
 
+// Scrum.org has no icon in the licensed sets
 const certs = [
   ['aws', 'AWS Certified Solutions Architect', 'Professional'],
   ['aws', 'AWS Certified DevOps Engineer', 'Professional'],
-  ['aws', 'AWS Certified Developer', 'Associate'],
-  ['google-cloud', 'Google Cloud Professional Cloud DevOps Engineer', 'Professional'],
   ['kubernetes', 'CKA: Certified Kubernetes Administrator', 'CNCF'],
-  ['mongodb', 'MongoDB Associate Developer', 'Associate'],
+  [null, 'Professional Scrum Master II', 'Scrum.org'],
+  ['google-cloud', 'Google Cloud Professional Cloud DevOps Engineer', 'Professional'],
 ];
 
 const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg>';
@@ -85,6 +85,7 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
   #agents .rows > li, #experience .rows > li { padding-block: var(--s-3); }
   #experience .frame { --surface: var(--p-bg); align-self: stretch; padding-block: var(--s-5); }
   #experience .ic-row__title { white-space: normal; }
+  .cert-abbr { font: 700 calc(var(--tile) * .32)/1 var(--font-text); color: var(--p-bg); }
   .brief-frame { --p-h: 260px; margin-top: var(--s-6); }
   /* the 230px checklist in the middle of its panel, its head always in view */
   #brief .stage > .at-rise { top: max(24px, 50% - 115px); }
@@ -98,7 +99,7 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
     #experience > .wrap { align-content: stretch; }
     #experience > .wrap > * { max-height: 50rem; }   /* a very tall screen does not pull them apart */
     #experience .span-5 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
-    #experience .ic-list { height: 100%; grid-auto-rows: 1fr; }
+    #experience .ic-list { width: 100%; height: 100%; grid-auto-rows: 1fr; }
     /* both columns run to the section's foot: the message field and the checklist panel take the height */
     #brief > .wrap { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
     #brief .span-5, #brief .form { align-self: stretch; }
@@ -107,6 +108,13 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
     #brief .form { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
     #brief .field:has(textarea) { grid-template-rows: auto minmax(0, 1fr) auto; }
     #brief .field textarea { height: 100%; }
+  }
+  @media (min-width: 1360px) and (min-height: 880px) {
+    #experience .ic-list { padding-inline: var(--s-5); }
+    #experience .ic-row { gap: var(--s-5); }
+    #experience .ic-tile { --tile: 64px; }
+    #experience .ic-row__title { font-size: var(--t-h3); line-height: 1.25; }
+    #experience .ic-row__meta { margin-top: var(--s-1); font-size: var(--t-body); }
   }
   #brief .field :is(input, select, textarea) { background-color: var(--p-surface); font-size: var(--t-card); }
   #brief .field :is(input, select, textarea):not([aria-invalid="true"]) { border-color: var(--muted); }
@@ -250,7 +258,7 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
       <div class="frame ground-base span-6 start-7">
         <div class="ic-list">
           {certs.map(([id, name, level]) => (
-            <div class="ic-row"><span class="ic-tile ic-tile--40"><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"></span><div class="ic-row__main"><span class="ic-row__title">{name}</span><span class="ic-row__meta">{level}</span></div></div>
+            <div class="ic-row"><span class="ic-tile ic-tile--40" aria-hidden="true">{id ? <img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"> : <b class="cert-abbr">PSM</b>}</span><div class="ic-row__main"><span class="ic-row__title">{name}</span><span class="ic-row__meta">{level}</span></div></div>
           ))}
         </div>
       </div>
