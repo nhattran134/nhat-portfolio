@@ -13,7 +13,7 @@ const { Content } = await render(entry);
 ---
 
 <Kit title={`${entry.data.title}: a pipeline project by Nathan Tran`} description={entry.data.description}>
-  <Article back={{ href: '/#work', label: 'All pipeline projects' }} title={entry.data.title} meta={entry.data.tags.join(', ')} lead={entry.data.description}>
+  <Article back={{ href: '/#work', label: 'All pipeline projects' }} title={entry.data.title} meta={entry.data.tags.join(', ')} lead={entry.data.description} flow={entry.data.flow}>
     <Content />
   </Article>
 </Kit>

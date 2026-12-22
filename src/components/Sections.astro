@@ -42,55 +42,149 @@ const lanes = JSON.stringify({
 ---
 
 <style is:inline>
-  /* page CSS for the shared sections: only inside visuals, and one --p-h per card group */
+  /* page CSS for the shared sections. Each section has a composition of its own; the green ground is kept
+     for the release stage and the experience band; the other panels take the text's cream, so the dark
+     UI on them stands out at full contrast */
+  main .panel { --ground-bg: var(--p-ink); --ground-surface: var(--p-ink); --ground-accent: var(--p-ink); --ground-ink: var(--p-bg); --ground-muted: var(--p-bg); }
+  main .panel::before { display: none; }
+  main .panel { background-image: none !important; }   /* the kit mixes white into its panel mesh */
+  /* the diagram's lines and labels are drawn for the cream: the accent darkened until it reads there */
+  main .dg { --frag: var(--p-bg); --dg-w: 2px; --dg-line: color-mix(in oklab, var(--p-bg) 42%, transparent); --dg-faint: color-mix(in oklab, var(--p-bg) 20%, transparent); --dg-pulse: color-mix(in oklab, var(--p-accent) 55%, var(--p-bg)); }
+  /* a control on the cream takes the dark focus ring */
+  main .panel button:focus-visible { outline-color: var(--p-bg); }
+  main .dg-node--tile .dg-cap, main .dg-node--tile .dg-cap * { color: var(--p-bg); }
+  /* a laptop screen shorter than the content: the section grows, it never runs into the next one
+     (the kit does this up to 1279px wide only) */
+  @media (min-width: 1280px) {
+    main > :is(#services, #agents, #experience, #brief) { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+    main > :is(#services, #agents, #experience, #brief) > .wrap { flex: 1 0 auto; height: auto; }
+    main > #work { height: auto; min-height: 200svh; display: flex; flex-direction: column; }
+    main > #work > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1fr); }
+  }
+  /* services: an index across the page, then the tools as a wall of cream tiles */
+  .index { display: grid; }
+  .index > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding-block: var(--s-4); border-top: 1px solid var(--line-strong); }
+  .index h3 { grid-column: 1 / span 6; }
+  .index p { grid-column: 7 / -1; line-height: 1.4; }
+  #services .section-head, #services .section-head p { max-width: none; }
+  #services .section-head { margin-bottom: var(--s-6); }
+  .tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-3); margin-top: auto; padding-top: var(--s-5); }
+  .tools > div { display: flex; align-items: center; gap: var(--s-3); min-height: 88px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--p-ink); color: var(--p-bg); }
+  .tools .ic { flex: none; width: 40px; height: 40px; object-fit: contain; }
+  .tools .t-label { color: inherit; font-size: var(--t-body); font-weight: 500; line-height: 1.2; }
+  /* releases: the steps speak in the display face, the stage takes the height the screen has */
+  #releases .mo-pc__step { border-left: 0; padding-left: 0; }
+  #releases .mo-pc__step h3 { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  #releases .mo-pc__step p { font-size: var(--t-lead); line-height: 1.5; }
+  #releases.is-live .mo-pc__visuals { aspect-ratio: auto; height: calc(100svh - var(--nav) - 2 * var(--s-7)); max-height: none; }
+  #releases.is-live .mo-pc__visual--lit { aspect-ratio: auto; }
+  /* one screen tall, or it stretches over both and never pins (the kit's 640 to 1279 rule) */
+  main > #releases.is-live > .mo-pc__grid { flex: 0 0 100svh; }
+  /* the heading holds the top line of the stage, the steps its foot */
+  #releases.is-live .mo-pc__text { align-self: stretch; align-content: space-between; }
+  /* work */
   #work .panel { --p-h: 320px; }
-  /* the tools: real marks over their names, four across inside the frame */
-  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); padding: var(--s-7) 0; align-content: center; height: 100%; }
-  .tools > div { display: grid; justify-items: center; gap: var(--s-3); text-align: center; }
-  .figures { margin-top: var(--s-7); row-gap: var(--s-5); }
-  .brief-frame { --p-h: 320px; margin-top: var(--s-7); }
-  #agents .panel { --p-h: 540px; }
+  #work .card > p { max-width: 68ch; }
+  @media (min-width: 1024px) {
+    /* the board stands in the middle of its tall panel; the spend chart fills its wide one */
+    #work .stage > .is-mid { top: 50%; translate: 0 -50%; }
+    #work .stage > .is-wide { right: var(--ax); bottom: var(--ay); }
+    #work .is-wide > .ui { width: 100%; height: 100%; display: flex; flex-direction: column; }
+    #work .is-wide .ui-stat__chart { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    #work .is-wide .ui-stat__svg { flex: 1; height: auto; min-height: 96px; }
+    #work .is-wide .ui-stat__num { font-size: 56px; line-height: 60px; }
+  }
+  #work .card h3 { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  #work .panel { outline: 3px solid transparent; transition: outline-color var(--dur) var(--ease); }
+  #work .card:focus-within .panel { outline-color: var(--p-accent); }
+  @media (hover: hover) {
+    #work .card:has(h3 .link:hover) .panel { outline-color: var(--p-accent); }
+    #work .card:hover h3 .link { color: var(--p-accent); }
+  }
+  #agents .panel { --p-h: 540px; align-self: stretch; }
+  #agents .rows__name, #experience .rows__name { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  /* experience: the page's one green field, one figure far larger than the rest */
+  #agents .section-head, #experience .section-head { margin-bottom: var(--s-5); }
+  #agents .rows > li, #experience .rows > li { padding-block: var(--s-3); }
+  #experience .frame { align-self: stretch; padding-block: var(--s-5); }
+  .figures { align-items: start; row-gap: var(--s-5); }
+  /* no tracking on the rolling digits: each sits in a clipped column, so tracking would cut it */
+  .figures .t-stat { font-size: var(--t-h2); letter-spacing: 0; }
+  .figures .mo-cr__col + .mo-cr__col { margin-left: -0.05em; }
+  #experience .frame { --surface: var(--p-bg); }
+  #experience .ic-row__title { white-space: normal; }
+  .figures > .figures__lead { display: grid; gap: var(--s-2); }
+  .figures > .figures__lead .t-stat { font-size: clamp(144px, 12vw, 200px); line-height: .78; }
+  .figures > .figures__lead p + p { font: 700 var(--t-h3)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  .figures p + p { font-weight: 500; color: var(--ink); }
+  .brief-frame { --p-h: 260px; margin-top: var(--s-6); }
+  /* the 230px checklist in the middle of its panel, its head always in view */
+  #brief .stage > .at-rise { top: max(24px, 50% - 115px); }
+  #brief .field { font-size: var(--t-body); align-content: start; }
+  #brief .field :is(input, select) { height: 56px; }
+  #brief .field select { appearance: none; padding-right: var(--s-7);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23f8f8f2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right var(--s-4) center; background-size: 16px; }
+  @media (min-width: 1024px) {
+    /* both columns run to the section's foot: the message field and the checklist panel take the height */
+    #brief > .wrap { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
+    #brief .span-5, #brief .form { align-self: stretch; }
+    #brief .span-5 { display: flex; flex-direction: column; }
+    #brief .brief-frame { flex: 1 1 0; --p-h: 0px; min-height: 278px; }
+    #brief .form { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+    #brief .field:has(textarea) { grid-template-rows: auto minmax(0, 1fr) auto; }
+    #brief .field textarea { height: 100%; }
+  }
+  #brief .field :is(input, select, textarea) { background-color: var(--p-surface); font-size: var(--t-card); }
+  #brief .field :is(input, select, textarea):not([aria-invalid="true"]) { border-color: var(--muted); }
+  #brief .field :is(input, select, textarea):focus-visible { outline: 2px solid var(--p-accent); outline-offset: 0; }
+  @media (min-width: 1280px) { #releases .mo-pc__visual > .ui { zoom: 1.2; } #work .ui-pipe, #agents .ui-chat { zoom: 1.12; } }
+  @media (max-width: 1023px) {
+    .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-6); padding-top: 0; }
+  }
   /* sections planned again for the upright tablet */
   @media (min-width: 640px) and (max-width: 1023px) {
-    #services { --h: 2; }
-    .tools { min-height: 560px; }
-    main > #releases[data-moment]:not(.is-live) { height: calc(2 * 100svh); }
+    main > #releases[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100svh); }
     #work .panel { --p-h: 240px; }
-    #releases:not(.is-live) .mo-pc__visual--lit { padding: var(--s-4); }
+    #releases:not(.is-live) .mo-pc__visual--lit { aspect-ratio: auto; padding: var(--s-4); }
   }
   /* the phone: shorter panels, the card lines left to the project pages */
   @media (max-width: 639px) {
-    #work .panel { --p-h: 180px; }
-    /* captions sit under the tiles on the lit panel here, so they take its ink */
-    #work .dg-node--tile .dg-cap { color: var(--ground-ink); }
+    .index h3, .index p { grid-column: 1 / -1; }
+    .index p { margin-top: var(--s-1); font-size: var(--t-body); }
+    #releases .mo-pc__step p { font-size: var(--t-body); }
+    #work .panel { --p-h: 166px; }
+    #releases .mo-pc__visual--lit { aspect-ratio: auto; padding: var(--s-5) var(--s-4); }
+    .index > li { padding-block: var(--s-5); }
+    #work .group + .grid .panel { --p-h: 240px; }
+    #agents .section-head { margin-bottom: var(--s-4); }
+    /* the lead figure takes the phone's width, its line under it */
+    .figures { margin-top: var(--s-7); row-gap: var(--s-6); }
+    .figures > .figures__lead .t-stat { font-size: 62vw; }
     /* the checklist panel fills the first phone screen of the form section */
     #brief .span-5 { display: flex; flex-direction: column; }
     #brief .brief-frame { flex: 1 1 auto; --p-h: auto; }
     #work .card > p { display: none; }
     #agents .panel { --p-h: 100%; }
-    main > #releases[data-moment]:not(.is-live) { height: calc(2 * 100lvh); }
-    .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-5); gap: var(--s-5) var(--s-3); }
+    main > #releases[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); }
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
   <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="services-h">Pipelines, clouds and releases</h2>
-          <p>Consulting, contract work or a full-time role, for teams on AWS, Azure or Google Cloud.</p>
-        </div>
-        <ul class="rows">
-          {services.map(([name, line]) => (
-            <li><span class="rows__name">{name}</span><p>{line}</p></li>
-          ))}
-        </ul>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Pipelines, clouds and releases</h2>
+        <p>Consulting, contract work or a full-time role, for teams on AWS, Azure or Google Cloud.</p>
       </div>
-      <div class="frame span-6 start-7" role="img" aria-label="The tools Nathan works with">
-        <div class="tools">
-          {tools.map(([id, name]) => (
-            <div><span class="ic-tile ic-tile--56"><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"></span><span class="t-label">{name}</span></div>
-          ))}
-        </div>
+      <ul class="index">
+        {services.map(([name, line]) => (
+          <li><h3>{name}</h3><p>{line}</p></li>
+        ))}
+      </ul>
+      <div class="tools" role="img" aria-label="The tools Nathan works with">
+        {tools.map(([id, name]) => (
+          <div><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"><span class="t-label">{name}</span></div>
+        ))}
       </div>
     </div>
   </section>
@@ -168,12 +262,12 @@ const lanes = JSON.stringify({
         <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a class="link" href="/projects/bdo-crm-pipeline">Builds what changed on GitHub Actions</a></h3>
-            <p>Dozens of .NET projects in one repository: matrix builds, a version per component and GitOps state per environment.</p>
+            <p>35 .NET components from one repository: a version for each, one tested package promoted between environments, and rollback through Git.</p>
             <div class="panel"><div class="dg" data-diagram={lanes} data-dg-still></div></div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3><a class="link" href="/projects/terraform-blueprint">Runs Terraform on three clouds</a></h3>
-            <p>Validate, plan, scan and apply as reusable workflows, signed in with OIDC on AWS, Azure and Google Cloud.</p>
+            <h3><a class="link" href="/projects/terraform-blueprint">Runs Terraform on AWS and Azure</a></h3>
+            <p>Plan, scan and apply as reusable workflows that sign in with OIDC and wait for an approval before they change anything.</p>
             <div class="panel"><div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px" data-ui-still>
               <div class="ui ui-panel ui-code" data-ui="code">
                 <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">YML</i>plan.yml</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>OIDC</span></div>
@@ -182,8 +276,8 @@ const lanes = JSON.stringify({
 <span class="ui-code__ln" data-n="3">  <span class="f">contents:</span> read</span>
 <span class="ui-code__ln" data-n="4"><span class="k">jobs:</span></span>
 <span class="ui-code__ln" data-n="5">  <span class="f">plan:</span></span>
-<span class="ui-code__ln" data-n="6" data-note="Teams pin the shared workflow to v2">    <span class="f">uses:</span> tf/plan.yml@v2</span>
-<span class="ui-code__ln" data-n="7" data-note="One input picks AWS, Azure or Google Cloud">    <span class="f">with:</span> {'{'} <span class="f">cloud:</span> azure {'}'}</span></code></pre>
+<span class="ui-code__ln" data-n="6" data-note="Teams pin the shared workflow to v2">    <span class="f">uses:</span> tf/azure.yml@v2</span>
+<span class="ui-code__ln" data-n="7" data-note="AWS has a workflow of its own">    <span class="f">with:</span> {'{'} <span class="f">action:</span> plan {'}'}</span></code></pre>
                 <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Short-lived token, no stored cloud keys</span></div>
               </div>
             </div></div></div>
@@ -193,8 +287,8 @@ const lanes = JSON.stringify({
       <div class="grid">
         <article class="card card--row card--open span-6">
           <h3><a class="link" href="/projects/java-maven-pipeline">Ships Java services to Kubernetes</a></h3>
-          <p>Maven builds with cached dependencies, SonarQube gates on each pull request and Trivy scans before every push.</p>
-          <div class="panel"><div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:36px" data-ui-loop>
+          <p>Maven builds on GitHub Actions or GitLab CI, with image scans on the way and a reviewer before production.</p>
+          <div class="panel"><div class="stage"><div class="at-rise fit is-mid" style="--fit-max:420px;--ax:24px;--ay:36px" data-ui-loop>
             <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
               <div class="ui-pipe__head">
                 <span class="ui-pipe__repo">payments/ledger</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
@@ -205,17 +299,17 @@ const lanes = JSON.stringify({
               <ol class="ui-pipe__steps">
                 <li class="ui-pipe__step is-done" data-step="build"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="java" src="/assets/icons/java.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">mvn verify</code><span class="ui-pipe__time" data-time>2m 12s</span><span class="ui-pipe__bar"><i></i></span></li>
                 <li class="ui-pipe__step is-done" data-step="quality"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="sonarqube" src="/assets/icons/sonarqube.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Quality</span></span><code class="ui-pipe__cmd">sonar gate</code><span class="ui-pipe__time" data-time>41s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step is-run" data-step="image" style="--k:0.6"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="docker" src="/assets/icons/docker.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Image</span></span><code class="ui-pipe__cmd">docker build</code><span class="ui-pipe__time" data-time="58s">34s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step" data-step="deploy"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="helm" src="/assets/icons/helm.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Deploy</span></span><code class="ui-pipe__cmd">helm upgrade</code><span class="ui-pipe__time" data-time="37s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                <li class="ui-pipe__step is-run" data-step="image" style="--k:0.6"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="docker" src="/assets/icons/docker.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Image</span></span><code class="ui-pipe__cmd">jib build</code><span class="ui-pipe__time" data-time="58s">34s</span><span class="ui-pipe__bar"><i></i></span></li>
+                <li class="ui-pipe__step" data-step="deploy"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="helm" src="/assets/icons/helm.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Deploy</span></span><code class="ui-pipe__cmd">chart PR</code><span class="ui-pipe__time" data-time="37s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
               </ol>
             </div>
           </div></div></div>
         </article>
         <article class="card card--row card--open span-6">
           <h3><a class="link" href="/projects/aws-landing-zone">Sets up AWS landing zones with Terraform</a></h3>
-          <p>Control Tower with organisational units, guardrails, one identity centre and FinOps dashboards per account.</p>
-          <div class="panel"><div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:32px;--ay:40px" data-ui-still>
-            <div class="ui ui-panel ui-stat" data-ui="stat" data-from="18420" data-to="16380" data-prefix="$">
+          <p>Control Tower accounts, guardrails and organisation-wide security services, with dashboards that show each unit its spend.</p>
+          <div class="panel"><div class="stage"><div class="at-corner is-wide" style="--ax:32px;--ay:32px" data-ui-still>
+            <div class="ui ui-panel ui-stat" data-ui="stat" data-values="100,96,102,98,94,99,90,84,86,82,85,80,83,79" data-prev="102,99,107,101,98,103,100,97,102,99,104,100,103,100" data-from="18420" data-to="16380" data-prefix="$">
               <div class="ui-stat__head">
                 <div class="ui-stat__top"><span class="ui-stat__label">Spend, shared-services account</span><span class="ui-stat__range">Last 14 days</span></div>
                 <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>$16,380</span><span class="ui-chip ui-chip--plain ui-stat__delta">11% lower</span><span class="ui-stat__sub">after rightsizing</span></div>
@@ -237,19 +331,20 @@ const lanes = JSON.stringify({
 
   <section class="section g2m" id="agents" aria-labelledby="agents-h">
     <div class="wrap grid grid--top">
-      <div class="span-5">
+      <div class="span-6">
         <div class="section-head">
           <h2 id="agents-h">AI agent platforms on Kubernetes</h2>
-          <p>Agents, tools and model calls run behind gateways that check identity outside the model, with the same gates I use for releases.</p>
+          <p>Agents, tools and model calls run behind gateways that check identity outside the model.</p>
         </div>
         <ul class="rows">
-          <li><a class="rows__name link" href="/projects/governed-ai-agent-platform">Governed AI agent platform</a><p>Designed for an enterprise team on Amazon EKS: 18 MCP tool servers behind one gateway, models through LiteLLM. The team built it.</p></li>
-          <li><a class="rows__name link" href="/projects/agent-platform-blueprint">Agent platform blueprint</a><p>Coding, user-facing and operations agents that never hold more access than a person. A reference design, not yet built.</p></li>
-          <li><a class="rows__name link" href="/projects/credential-issuer">Credential issuer for agent tools</a><p>Short-lived AWS and GitLab credentials for one user, issued outside the model after eight checks.</p></li>
+          <li><a class="rows__name link" href="/projects/governed-ai-agent-platform">Governed AI agent platform</a><p>18 MCP tool servers behind one gateway. My design, built by the team.</p></li>
+          <li><a class="rows__name link" href="/projects/agent-platform-blueprint">Agent platform blueprint</a><p>Agents that never hold more access than a person. A reference design, not yet built.</p></li>
+          <li><a class="rows__name link" href="/projects/credential-issuer">Credential issuer</a><p>Short-lived AWS and GitLab credentials for one user, issued after eight checks.</p></li>
+          <li><a class="rows__name link" href="/projects/cloud-dev-boxes">Cloud dev boxes</a><p>A sandbox for each engineer’s coding agents, live in non-production.</p></li>
         </ul>
       </div>
       <div class="panel span-6 start-7" role="img" aria-label="An ops agent declines to show billing figures to a user without billing access, then lists the merge requests waiting on that user with a short-lived read-only GitLab token issued for them">
-        <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:24px" data-ui-loop>
+        <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:460px;--ax:24px;--ay:48px;--ay-sm:24px" data-ui-loop>
           <div class="ui ui-panel ui-chat" data-ui="chat">
             <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ops agent</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
             <div class="ui-chat__body">
@@ -278,7 +373,7 @@ const lanes = JSON.stringify({
     </div>
   </section>
 
-  <section class="section ground-surface" style="--hm: 2" id="experience" aria-labelledby="experience-h">
+  <section class="section ground-brand" style="--hm: 2" id="experience" aria-labelledby="experience-h">
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
@@ -290,7 +385,7 @@ const lanes = JSON.stringify({
           <li><span class="rows__name">FPT Software</span><p>DevOps and SRE: Terraform on AWS, an Azure IoT platform, Jenkins and on-call incidents.</p><span class="rows__value">2020 to 2024</span></li>
         </ul>
       </div>
-      <div class="frame span-6 start-7" role="img" aria-label="Six cloud and database certifications">
+      <div class="frame ground-base span-6 start-7" role="img" aria-label="Six cloud and database certifications">
         <div class="ic-list">
           {certs.map(([id, name, level]) => (
             <div class="ic-row"><span class="ic-tile ic-tile--40"><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"></span><div class="ic-row__main"><span class="ic-row__title">{name}</span><span class="ic-row__meta">{level}</span></div></div>
@@ -298,10 +393,10 @@ const lanes = JSON.stringify({
         </div>
       </div>
         <div class="grid span-12 figures" data-moment="counter-rolls">
-          <div class="span-3"><p class="t-stat">35</p><p class="t-small muted">CI/CD pipelines built since 2020</p></div>
-          <div class="span-3"><p class="t-stat">5</p><p class="t-small muted">AWS and Google Cloud certifications</p></div>
-          <div class="span-3"><p class="t-stat">3</p><p class="t-small muted">clouds: AWS, Azure and Google Cloud</p></div>
-          <div class="span-3"><p class="t-stat">18</p><p class="t-small muted">MCP tool servers behind one gateway</p></div>
+          <div class="span-6 figures__lead"><p class="t-stat">35</p><p>.NET components on one pipeline</p></div>
+          <div class="span-2"><p class="t-stat">5</p><p class="t-small">AWS and Google Cloud certifications</p></div>
+          <div class="span-2"><p class="t-stat">3</p><p class="t-small">clouds: AWS, Azure and Google Cloud</p></div>
+          <div class="span-2"><p class="t-stat">18</p><p class="t-small">MCP tool servers behind one gateway</p></div>
         </div>
     </div>
   </section>

@@ -13,6 +13,7 @@ const runs = [
   ['TF', 1, 'terraform-apply', 'Rotate KMS key alias', 'Passed'],
   ['AR', 5, 'argocd-sync', 'portal 5.0.4 to prod', 'Passed'],
 ];
+const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>';
 const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 ---
 
@@ -31,31 +32,71 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
     <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
     <link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
     <style is:inline>
-      /* page CSS inside the hero art: the window keeps its cut margin, the result card sits 32px in from
-         the frame's lower left, 300 wide, over the window */
-      .hero__art .ui-win__main { padding-right: var(--ly-cut-room); }
+      /* the hero set wide: the headline across the container, its line and buttons under it, then the
+         band from edge to edge down to the fold, with the run list on the container's left line and the
+         release card on its right line */
+      .hero--wide { --hpadb: 0px; }
+      /* one screen tall, and taller where the band would be squeezed out (a phone on its side) */
+      main > .hero--wide { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+      main > .hero--wide > .wrap { flex: 1 0 auto; height: auto; display: flex; flex-direction: column; }
+      main > .hero--wide > .wrap > .hero-text { flex: 1 0 auto; height: auto; }
+      .hero--wide .hero-text { display: flex; flex-direction: column; gap: var(--s-7); }
+      .hero--wide .hero__text { row-gap: var(--s-5); align-items: start; }
+      .hero--wide .hero__text > * { margin: 0; }
+      .hero--wide h1 { font-size: var(--t-h1); line-height: .96; }
+      .hero--wide .hero__lead { max-width: 60ch; }
+      .hero--wide .hero__do { display: grid; gap: var(--s-4); }
+      .hero--wide .hero__do > * { margin: 0; }
+      .hero--wide .hero__art { flex: 1 0 200px; height: auto; margin: 0 calc(50% - 50vw); border-radius: 0; --edge: max(var(--gut), calc(50vw - var(--container) / 2)); }
+      .hero--wide .ui-win { width: 100%; }
+      .hero--wide .ui-win .ui-avatar { color: var(--p-ink); }
+      .hero--wide .hero__art > .ly-piece--main { left: var(--edge); top: var(--s-7); width: min(840px, 100% - 2 * var(--edge)); }
+      .hero--wide .hero__art > .ly-piece--note { right: var(--edge); bottom: var(--s-7); width: 320px;
+        display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-md);
+        background: var(--p-ink); color: var(--p-bg); }
+      .hero--wide .ly-piece--note .ui-chip { --u-bg: var(--p-ink); --u-ink: var(--p-bg); --u-text: var(--p-bg); --u-muted: var(--p-bg); }
       /* the pause disc sits on the light glass: its focus ring takes the dark ink there */
       .hero__art > button:is(.ui-pause, .loop-pause):focus-visible { outline-color: var(--p-inv-ink); }
-      .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: min(300px, calc(100% - 2 * var(--s-6)));
-        display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-md);
-        background: var(--frag, var(--surface)); color: var(--ink); border: 1px solid var(--line); }
+      .hero--wide .hero__art > button.loop-pause.loop-pause { right: var(--edge); bottom: var(--s-6); }
+      @media (min-width: 1200px) {
+        .hero--wide .hero__art > button.loop-pause.loop-pause { top: var(--s-7); bottom: auto; }
+      }
+      @media (min-width: 1200px) and (min-height: 700px) {
+        /* the run list ends 24px before the release card */
+        .hero--wide .hero__art > .ly-piece--main { width: min(840px, 100% - 2 * var(--edge) - 344px); }
+      }
+      @media (min-width: 1200px) and (max-height: 800px) {
+        .hero--wide .hero__art > button.loop-pause.loop-pause { top: var(--s-5); }
+        .hero--wide .hero__art > .ly-piece--note { bottom: var(--s-5); }
+      }
       .pc-card__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
-      .pc-card__row b { font-weight: 500; }
-      .pc-card__line { display: flex; gap: var(--s-2); font-size: var(--t-small); }
-      .pc-card__line i { font-style: normal; color: var(--accent); }
+      .pc-card__row b { font: 700 var(--t-card)/1.2 var(--font-display); letter-spacing: -0.02em; }
+      .pc-card__line { display: flex; gap: var(--s-2); }
+      .pc-card__line svg { flex: none; width: 16px; margin-top: .3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      @media (min-width: 1024px) {
+        .hero--wide .hero__lead { grid-column: 1 / span 7; }
+        .hero--wide .hero__do { grid-column: 9 / -1; }
+      }
+      @media (max-width: 1199px), (max-height: 699px) { .hero--wide .hero__art > .ly-piece--note { display: none; } }
+      @media (max-width: 639px) {
+        .hero--wide .hero-text { gap: var(--s-5); }
+        .hero--wide .hero__art > .ly-piece--main { top: var(--s-4); }
+      }
     </style>
   </Fragment>
 
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+  <section class="hero hero--collage hero--wide" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text grid">
         <h1 id="hero-h">CI/CD and releases for enterprise teams</h1>
-        <p class="hero__lead">I’m Nathan Tran, a platform engineer in Ho Chi Minh City. I build GitHub Actions and Terraform pipelines and run the releases they ship, on AWS, Azure and Google Cloud.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#brief">Send a brief<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#work">See the pipelines</a></div>
-        <p class="hero__proof">Pipelines on GitHub Actions, GitLab CI and Jenkins.</p>
+        <p class="hero__lead">I’m Nathan Tran, a platform engineer in Ho Chi Minh City. I build GitHub Actions and Terraform pipelines and run the releases they ship, on AWS and Azure.</p>
+        <div class="hero__do">
+          <div class="btn-row"><a class="btn btn--primary" href="#brief">Send a brief<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#work">See the pipelines</a></div>
+          <p class="hero__proof">Pipelines on GitHub Actions, GitLab CI and Jenkins.</p>
+        </div>
       </div>
-      <div class="hero__art span-6 start-7" data-fx="fluted-glass" data-fx-seed="11" data-visual role="img" aria-label="A list of GitHub Actions runs moving from queued to passed, and a release card going live after approval and three security gates">
-        <div class="ly-piece ly-piece--main" aria-hidden="true">
+      <div class="hero__art" data-fx="fluted-glass" data-fx-seed="11" data-visual role="img" aria-label="A list of GitHub Actions runs moving from queued to passed, and a release card going live after approval and three security gates">
+        <div class="ly-piece ly-piece--main ui-on-ground" aria-hidden="true">
           <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Running" data-done="Passed" data-ui-still>
             <div class="ui-win__bar">
               <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -84,9 +125,9 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
         </div>
         <div class="ly-piece ly-piece--note" aria-hidden="true" data-ly-steps="700">
           <div class="pc-card__row"><b>Release 2026.11</b><span class="ui-chip" data-step data-step-at="4">Live</span></div>
-          <div class="pc-card__line" data-step><i>✓</i><span>CAB approved on Tuesday</span></div>
-          <div class="pc-card__line" data-step><i>✓</i><span>3 security gates passed</span></div>
-          <div class="pc-card__line" data-step><i>✓</i><span>Promoted to prod at 16:02</span></div>
+          <div class="pc-card__line" data-step><Fragment set:html={tick} /><span>CAB approved on Tuesday</span></div>
+          <div class="pc-card__line" data-step><Fragment set:html={tick} /><span>3 security gates passed</span></div>
+          <div class="pc-card__line" data-step><Fragment set:html={tick} /><span>Promoted to prod at 16:02</span></div>
         </div>
       </div>
     </div></div>
