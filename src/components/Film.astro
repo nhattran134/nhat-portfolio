@@ -1,0 +1,108 @@
+---
+// A film from motion/compositions (HyperFrames), played live: its own markup, styles and GSAP timeline, no video.
+// The markup is the finished frame, so it stands on its own without JavaScript and under reduced motion.
+// A film plays once each time it comes into view, then rests; `loop` keeps it running and gives it a pause button.
+// On a project card it plays only while the card is pointed at or has keyboard focus, and carries on where it stopped.
+interface Props { name: string; label: string; loop?: boolean }
+const { name, label, loop = false } = Astro.props;
+const sources = import.meta.glob<string>('/motion/compositions/*.html', { query: '?raw', import: 'default', eager: true });
+const source = sources[`/motion/compositions/${name}.html`];
+const [, css, body, js] = source?.match(/<style>(.*?)<\/style>(.*?)<script>(.*?)<\/script>/s) ?? [];
+if (!body) throw new Error(`No film called ${name} in motion/compositions`);
+const markup = body
+  .replace('<div id="root"', `<div data-film="${name}"${loop ? ' data-loop' : ''} role="img" aria-label="${label}"`)
+  .replaceAll('="assets/', '="/assets/icons/');
+---
+<style is:inline set:html={css} />
+<Fragment set:html={markup} />
+<script is:inline set:html={`(window.films ??= {})["${name}"] = (gsap) => {${js}};`} />
+{loop && (
+  <button class="loop-pause film__pause" type="button" hidden aria-label="Pause the film">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path class="film__ii" d="M4 2.5v7M8 2.5v7" /><path class="film__go" d="M4 2.2 9.6 6 4 9.8z" /></svg>
+  </button>
+)}
+
+<style is:global>
+  @import '/motion/assets/film.css';
+  .film__ii { stroke: currentColor; stroke-width: 2; }
+  .film__pause.is-paused .film__ii, .film__pause:not(.is-paused) .film__go { display: none; }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const LEAD = 0.4;   // seconds every film rests before it moves; a pointer should not have to wait for them
+  const films = document.querySelectorAll<HTMLElement>('[data-film]');
+  if (films.length && !reduced.matches) start();
+
+  async function start() {
+    const { gsap } = await import('gsap');
+    const page = window as any;
+    page.__timelines = {};
+    const inView = new Set<HTMLElement>();
+    const held = new Set<HTMLElement>();
+    const pointed = new Map<HTMLElement, { pointer: boolean; focus: boolean }>();   // only the films that wait to be pointed at
+    const timeline = (el: HTMLElement) => {
+      const name = el.dataset.film!;
+      if (!page.__timelines[name]) {
+        page.films[name](gsap);
+        if ('loop' in el.dataset) page.__timelines[name].repeat(-1);
+        // one that starts by itself and has no pause button is over within five seconds (WCAG 2.2.2)
+        else if (!pointed.has(el)) page.__timelines[name].timeScale(Math.max(1, page.__timelines[name].duration() / 5));
+      }
+      return page.__timelines[name] as gsap.core.Timeline;
+    };
+    // the pinned release steps lie on top of each other: only the step in hand may play
+    const inHand = (el: HTMLElement) => {
+      const step = el.closest('.mo-pc__visuals > .mo-pc__visual');
+      return !step || step.classList.contains('is-on');
+    };
+    const sync = (el: HTMLElement) => {
+      const tl = timeline(el), by = pointed.get(el);
+      if (reduced.matches) tl.pause(tl.duration());
+      else if (by) by.pointer || by.focus ? tl.play(tl.progress() % 1 ? undefined : LEAD) : tl.pause();
+      else if (!inView.has(el) || !inHand(el) || held.has(el)) tl.pause();
+      else if ('loop' in el.dataset) tl.play();
+      else if (tl.paused() || tl.progress() === 1) tl.restart();
+    };
+
+    const views = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const el = e.target as HTMLElement;
+      if (e.intersectionRatio >= 0.34) inView.add(el); else inView.delete(el);
+      sync(el);
+    }), { threshold: 0.35 });
+
+    films.forEach((el) => {
+      const step = el.closest('.mo-pc__visual');
+      if (step) {
+        let on = step.classList.contains('is-on');
+        new MutationObserver(() => {
+          if (step.classList.contains('is-on') !== on) { on = !on; sync(el); }
+        }).observe(step, { attributes: true, attributeFilter: ['class'] });
+      }
+      // a touch screen cannot point, so there the card plays when it comes into view, like the other films
+      const card = el.closest('.card, .article__film');
+      if (card && matchMedia('(hover: hover)').matches) {
+        const by = { pointer: false, focus: false };
+        const set = (change: Partial<typeof by>) => { Object.assign(by, change); sync(el); };
+        pointed.set(el, by);
+        // after Back the pointer may already rest on the card, and then only a move tells
+        for (const event of ['pointerenter', 'pointermove']) card.addEventListener(event, () => by.pointer || set({ pointer: true }));
+        card.addEventListener('pointerleave', () => set({ pointer: false }));
+        card.addEventListener('focusin', () => set({ focus: !!card.querySelector(':focus-visible') }));   // not the focus a click leaves
+        card.addEventListener('focusout', () => set({ focus: false }));
+        addEventListener('pagehide', () => { if (page.__timelines[el.dataset.film!]) set({ pointer: false, focus: false }); });
+        return;
+      }
+      const button = el.parentElement!.querySelector<HTMLButtonElement>(':scope > .film__pause');
+      button?.addEventListener('click', () => {
+        if (!held.delete(el)) held.add(el);
+        button.classList.toggle('is-paused', held.has(el));
+        button.setAttribute('aria-label', held.has(el) ? 'Play the film' : 'Pause the film');
+        sync(el);
+      });
+      if (button) button.hidden = false;
+      views.observe(el);
+    });
+    reduced.addEventListener('change', () => films.forEach(sync));
+  }
+</script>

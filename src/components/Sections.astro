@@ -1,4 +1,6 @@
 ---
+import Film from './Film.astro';
+import Architecture from './Architecture.astro';
 // Every section under the hero of the landing page.
 
 // tool marks are local files written by icons.mjs into public/assets/icons
@@ -9,11 +11,11 @@ const tools = [
 ];
 
 const services = [
-  ['CI/CD pipeline design', 'GitHub Actions, GitLab CI or Jenkins, from one monorepo to dozens of services.'],
+  ['AI agent platforms', 'Sandboxes, tool gateways, per-user credentials and model budgets on Kubernetes.'],
+  ['CI/CD pipeline design', 'GitHub Actions, GitLab CI or Jenkins, as versioned blueprints teams reuse.'],
   ['Release management', 'Release plans, CAB approval, environment promotion and rollback.'],
   ['Infrastructure as code', 'Terraform modules, state, multi-account layouts and drift checks.'],
   ['Cloud landing zones', 'AWS Control Tower accounts, guardrails, networking and cost dashboards.'],
-  ['Platform engineering', 'Pipeline blueprints that teams reuse and pin to a version.'],
 ];
 
 const certs = [
@@ -26,19 +28,6 @@ const certs = [
 ];
 
 const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg>';
-
-const lanes = JSON.stringify({
-  layout: 'lanes',
-  alt: 'A push to main is checked for changed components, and each changed one is built and versioned on its own.',
-  curve: 'curve',
-  input: { label: 'Push', icon: 'github' },
-  core: { label: 'Find changes', icon: 'github-actions' },
-  lanes: [
-    { label: 'api 3.2.0', icon: 'dotnet', done: true },
-    { label: 'worker 1.8.1', icon: 'dotnet', done: true },
-    { label: 'portal 5.0.4', icon: 'dotnet', done: true },
-  ],
-});
 ---
 
 <style is:inline>
@@ -48,16 +37,11 @@ const lanes = JSON.stringify({
   main .panel { --ground-bg: var(--p-ink); --ground-surface: var(--p-ink); --ground-accent: var(--p-ink); --ground-ink: var(--p-bg); --ground-muted: var(--p-bg); }
   main .panel::before { display: none; }
   main .panel { background-image: none !important; }   /* the kit mixes white into its panel mesh */
-  /* the diagram's lines and labels are drawn for the cream: the accent darkened until it reads there */
-  main .dg { --frag: var(--p-bg); --dg-w: 2px; --dg-line: color-mix(in oklab, var(--p-bg) 42%, transparent); --dg-faint: color-mix(in oklab, var(--p-bg) 20%, transparent); --dg-pulse: color-mix(in oklab, var(--p-accent) 55%, var(--p-bg)); }
-  /* a control on the cream takes the dark focus ring */
-  main .panel button:focus-visible { outline-color: var(--p-bg); }
-  main .dg-node--tile .dg-cap, main .dg-node--tile .dg-cap * { color: var(--p-bg); }
   /* a laptop screen shorter than the content: the section grows, it never runs into the next one
      (the kit does this up to 1279px wide only) */
   @media (min-width: 1280px) {
-    main > :is(#services, #agents, #experience, #brief) { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
-    main > :is(#services, #agents, #experience, #brief) > .wrap { flex: 1 0 auto; height: auto; }
+    main > :is(#services, #agents, #architecture, #experience, #brief) { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+    main > :is(#services, #agents, #architecture, #experience, #brief) > .wrap { flex: 1 0 auto; height: auto; }
     main > #work { height: auto; min-height: 200svh; display: flex; flex-direction: column; }
     main > #work > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1fr); }
   }
@@ -77,7 +61,9 @@ const lanes = JSON.stringify({
   #releases .mo-pc__step h3 { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
   #releases .mo-pc__step p { font-size: var(--t-lead); line-height: 1.5; }
   #releases.is-live .mo-pc__visuals { aspect-ratio: auto; height: calc(100svh - var(--nav) - 2 * var(--s-7)); max-height: none; }
+  #releases .mo-pc__visual--lit { padding: 0; }
   #releases.is-live .mo-pc__visual--lit { aspect-ratio: auto; }
+  #releases:not(.is-live) .mo-pc__visual--lit { position: relative; aspect-ratio: 10 / 9; max-height: 70svh; }
   /* one screen tall, or it stretches over both and never pins (the kit's 640 to 1279 rule) */
   main > #releases.is-live > .mo-pc__grid { flex: 0 0 100svh; }
   /* the heading holds the top line of the stage, the steps its foot */
@@ -85,15 +71,6 @@ const lanes = JSON.stringify({
   /* work */
   #work .panel { --p-h: 320px; }
   #work .card > p { max-width: 68ch; }
-  @media (min-width: 1024px) {
-    /* the board stands in the middle of its tall panel; the spend chart fills its wide one */
-    #work .stage > .is-mid { top: 50%; translate: 0 -50%; }
-    #work .stage > .is-wide { right: var(--ax); bottom: var(--ay); }
-    #work .is-wide > .ui { width: 100%; height: 100%; display: flex; flex-direction: column; }
-    #work .is-wide .ui-stat__chart { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-    #work .is-wide .ui-stat__svg { flex: 1; height: auto; min-height: 96px; }
-    #work .is-wide .ui-stat__num { font-size: 56px; line-height: 60px; }
-  }
   #work .card h3 { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
   #work .panel { outline: 3px solid transparent; transition: outline-color var(--dur) var(--ease); }
   #work .card:focus-within .panel { outline-color: var(--p-accent); }
@@ -138,7 +115,6 @@ const lanes = JSON.stringify({
   #brief .field :is(input, select, textarea) { background-color: var(--p-surface); font-size: var(--t-card); }
   #brief .field :is(input, select, textarea):not([aria-invalid="true"]) { border-color: var(--muted); }
   #brief .field :is(input, select, textarea):focus-visible { outline: 2px solid var(--p-accent); outline-offset: 0; }
-  @media (min-width: 1280px) { #releases .mo-pc__visual > .ui { zoom: 1.2; } #work .ui-pipe, #agents .ui-chat { zoom: 1.12; } }
   @media (max-width: 1023px) {
     .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-6); padding-top: 0; }
   }
@@ -146,17 +122,13 @@ const lanes = JSON.stringify({
   @media (min-width: 640px) and (max-width: 1023px) {
     main > #releases[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100svh); }
     #work .panel { --p-h: 240px; }
-    #releases:not(.is-live) .mo-pc__visual--lit { aspect-ratio: auto; padding: var(--s-4); }
   }
   /* the phone: shorter panels, the card lines left to the project pages */
   @media (max-width: 639px) {
     .index h3, .index p { grid-column: 1 / -1; }
     .index p { margin-top: var(--s-1); font-size: var(--t-body); }
     #releases .mo-pc__step p { font-size: var(--t-body); }
-    #work .panel { --p-h: 166px; }
-    #releases .mo-pc__visual--lit { aspect-ratio: auto; padding: var(--s-5) var(--s-4); }
     .index > li { padding-block: var(--s-5); }
-    #work .group + .grid .panel { --p-h: 240px; }
     #agents .section-head { margin-bottom: var(--s-4); }
     /* the lead figure takes the phone's width, its line under it */
     .figures { margin-top: var(--s-7); row-gap: var(--s-6); }
@@ -165,29 +137,31 @@ const lanes = JSON.stringify({
     #brief .span-5 { display: flex; flex-direction: column; }
     #brief .brief-frame { flex: 1 1 auto; --p-h: auto; }
     #work .card > p { display: none; }
+    #work .panel { --p-h: 210px; }
     #agents .panel { --p-h: 100%; }
     main > #releases[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); }
     .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h">Pipelines, clouds and releases</h2>
-        <p>Consulting, contract work or a full-time role, for teams on AWS, Azure or Google Cloud.</p>
+  <section class="section g2m" id="agents" aria-labelledby="agents-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="agents-h">Every agent call is checked</h2>
+          <p>Agents, tools and model calls run behind gateways that check identity outside the model. The stack is kagent, MCP, LiteLLM and Amazon Bedrock on EKS.</p>
+        </div>
+        <ul class="rows">
+          <li><a class="rows__name link" href="/projects/governed-ai-agent-platform">Governed AI agent platform</a><p>18 MCP tool servers behind one gateway. My design, built by the team.</p></li>
+          <li><a class="rows__name link" href="/projects/agent-platform-blueprint">Agent platform blueprint</a><p>Agents that never hold more access than a person. A reference design, not yet built.</p></li>
+          <li><a class="rows__name link" href="/projects/credential-issuer">Credential issuer</a><p>Short-lived AWS and GitLab credentials for one user, issued after eight checks.</p></li>
+          <li><a class="rows__name link" href="/projects/cloud-dev-boxes">Cloud dev boxes</a><p>A sandbox for each engineer’s coding agents, live in non-production.</p></li>
+        </ul>
       </div>
-      <ul class="index">
-        {services.map(([name, line]) => (
-          <li><h3>{name}</h3><p>{line}</p></li>
-        ))}
-      </ul>
-      <div class="tools" role="img" aria-label="The tools Nathan works with">
-        {tools.map(([id, name]) => (
-          <div><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"><span class="t-label">{name}</span></div>
-        ))}
-      </div>
+      <div class="panel span-6 start-7"><Film name="agents" label="The tool gateway refuses a question about spend because the user has no billing role, then lets a question about reviews through with a read-only token" /></div>
     </div>
   </section>
+
+  <Architecture />
 
   <section class="section" id="releases" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="releases-h">
     <div class="wrap mo-pc__grid">
@@ -197,55 +171,17 @@ const lanes = JSON.stringify({
           <li class="mo-pc__step">
             <h3>Plan and approve the release</h3>
             <p>Each release has a scope, a tested rollback and a CAB slot before anything merges to main.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="A release checklist with three of five items done">
-              <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
-                <div class="ui-checks__head"><div class="ui-title">Release 2026.11 checklist</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 5</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">Scope frozen, 14 merge requests</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">Rollback tested on staging</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">CAB approval on Tuesday</span></li>
-                  <li class="ui-check"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">Deploy window booked</span></li>
-                  <li class="ui-check"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">Owner on call for 24 hours</span></li>
-                </ul>
-              </div>
-            </figure>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><Film name="release-plan" label="Release 2026.11 moves from draft to approved once its scope, rollback and CAB slot are settled" /></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Pass 3 security gates</h3>
             <p>Checkov reads the Terraform, Trivy the images and OPA the house rules. One failed gate stops the run.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="A terminal run of three security gates, all passed">
-              <div class="ui ui-panel ui-term" data-ui="terminal-run" data-ui-still>
-                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">platform/api</span><span class="ui-meta">bash</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-term__branch">release/2026.11</span></div>
-                <div class="ui-term__screen" data-term-screen><div class="ui-term__track" data-term-track>
-                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">platform/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>make gates</span></div>
-                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 of 3 gates</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">checkov terraform/</span><span class="ui-term__n">212 checks</span><span class="ui-term__t">6.1s</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">trivy image api:3.2.0</span><span class="ui-term__n">0 critical</span><span class="ui-term__t">14.8s</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">opa eval policies/</span><span class="ui-term__n">18 rules</span><span class="ui-term__t">0.9s</span></div>
-                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok" set:html={tick} /><b>Gates passed</b><span class="ui-term__dim">in 21.8s</span></div>
-                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">platform/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span></div>
-                </div></div>
-              </div>
-            </figure>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><Film name="release-gates" label="worker 1.8.1 drops through three gates, Checkov, Trivy and OPA, and each one is ticked off" /></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Deploy the release, then watch it</h3>
             <p>Argo CD syncs each component at its own version. A failed health check rolls that component back.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="A GitOps file pinning each component to its own version">
-              <div class="ui ui-panel ui-code" data-ui="code" data-ui-still>
-                <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">YML</i>prod/versions.yaml</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>1 bump</span></div>
-                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">components:</span></span>
-<span class="ui-code__ln" data-n="2">  <span class="f">api:</span>     <span class="n">3.2.0</span></span>
-<span class="ui-code__ln is-mark" data-n="3">  <span class="f">worker:</span>  <span class="n">1.8.1</span></span>
-<span class="ui-code__ln" data-n="4">  <span class="f">portal:</span>  <span class="n">5.0.4</span></span>
-<span class="ui-code__ln" data-n="5"><span class="k">rollback:</span></span>
-<span class="ui-code__ln" data-n="6" data-note="A failed health check rolls that component back">  <span class="f">on:</span> health_check_failed</span>
-<span class="ui-code__ln" data-n="7" data-note="The last 3 good versions stay ready to sync">  <span class="f">keep:</span> <span class="n">3</span></span></code></pre>
-                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>worker 1.8.0 to 1.8.1, synced by Argo CD</span></div>
-              </div>
-            </figure>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><Film name="release-deploy" label="portal moves to 5.0.5, fails its health check and rolls back to 5.0.4" /></figure>
           </li>
         </ol>
       </div>
@@ -263,24 +199,12 @@ const lanes = JSON.stringify({
           <article class="card card--row card--open span-6">
             <h3><a class="link" href="/projects/bdo-crm-pipeline">Builds what changed on GitHub Actions</a></h3>
             <p>35 .NET components from one repository: a version for each, one tested package promoted between environments, and rollback through Git.</p>
-            <div class="panel"><div class="dg" data-diagram={lanes} data-dg-still></div></div>
+            <div class="panel"><Film name="dotnet" label="One push, 35 components checked, three of them built" /></div>
           </article>
           <article class="card card--row card--open span-6">
             <h3><a class="link" href="/projects/terraform-blueprint">Runs Terraform on AWS and Azure</a></h3>
             <p>Plan, scan and apply as reusable workflows that sign in with OIDC and wait for an approval before they change anything.</p>
-            <div class="panel"><div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:40px" data-ui-still>
-              <div class="ui ui-panel ui-code" data-ui="code">
-                <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">YML</i>plan.yml</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>OIDC</span></div>
-                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">permissions:</span></span>
-<span class="ui-code__ln is-mark" data-n="2">  <span class="f">id-token:</span> write</span>
-<span class="ui-code__ln" data-n="3">  <span class="f">contents:</span> read</span>
-<span class="ui-code__ln" data-n="4"><span class="k">jobs:</span></span>
-<span class="ui-code__ln" data-n="5">  <span class="f">plan:</span></span>
-<span class="ui-code__ln" data-n="6" data-note="Teams pin the shared workflow to v2">    <span class="f">uses:</span> tf/azure.yml@v2</span>
-<span class="ui-code__ln" data-n="7" data-note="AWS has a workflow of its own">    <span class="f">with:</span> {'{'} <span class="f">action:</span> plan {'}'}</span></code></pre>
-                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Short-lived token, no stored cloud keys</span></div>
-              </div>
-            </div></div></div>
+            <div class="panel"><Film name="terraform" label="A Terraform plan is drawn like a floor plan, approved by a person, then applied room by room" /></div>
           </article>
         </div>
       </div>
@@ -288,87 +212,32 @@ const lanes = JSON.stringify({
         <article class="card card--row card--open span-6">
           <h3><a class="link" href="/projects/java-maven-pipeline">Ships Java services to Kubernetes</a></h3>
           <p>Maven builds on GitHub Actions or GitLab CI, with image scans on the way and a reviewer before production.</p>
-          <div class="panel"><div class="stage"><div class="at-rise fit is-mid" style="--fit-max:420px;--ax:24px;--ay:36px" data-ui-loop>
-            <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
-              <div class="ui-pipe__head">
-                <span class="ui-pipe__repo">payments/ledger</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
-                <span class="ui-pipe__run">#1093</span>
-                <span class="ui-spacer"></span>
-                <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Passed">Running</span>
-              </div>
-              <ol class="ui-pipe__steps">
-                <li class="ui-pipe__step is-done" data-step="build"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="java" src="/assets/icons/java.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">mvn verify</code><span class="ui-pipe__time" data-time>2m 12s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step is-done" data-step="quality"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="sonarqube" src="/assets/icons/sonarqube.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Quality</span></span><code class="ui-pipe__cmd">sonar gate</code><span class="ui-pipe__time" data-time>41s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step is-run" data-step="image" style="--k:0.6"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="docker" src="/assets/icons/docker.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Image</span></span><code class="ui-pipe__cmd">jib build</code><span class="ui-pipe__time" data-time="58s">34s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step" data-step="deploy"><span class="ui-pipe__ico" set:html={tick} /><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img loading="lazy" decoding="async" data-icon="helm" src="/assets/icons/helm.svg" alt="" width="20" height="20"></span><span class="ui-pipe__nm">Deploy</span></span><code class="ui-pipe__cmd">chart PR</code><span class="ui-pipe__time" data-time="37s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
-              </ol>
-            </div>
-          </div></div></div>
+          <div class="panel"><Film name="java" label="A ship takes on the build, quality and image stages, waits for a review, then deploys" /></div>
         </article>
         <article class="card card--row card--open span-6">
           <h3><a class="link" href="/projects/aws-landing-zone">Sets up AWS landing zones with Terraform</a></h3>
           <p>Control Tower accounts, guardrails and organisation-wide security services, with dashboards that show each unit its spend.</p>
-          <div class="panel"><div class="stage"><div class="at-corner is-wide" style="--ax:32px;--ay:32px" data-ui-still>
-            <div class="ui ui-panel ui-stat" data-ui="stat" data-values="100,96,102,98,94,99,90,84,86,82,85,80,83,79" data-prev="102,99,107,101,98,103,100,97,102,99,104,100,103,100" data-from="18420" data-to="16380" data-prefix="$">
-              <div class="ui-stat__head">
-                <div class="ui-stat__top"><span class="ui-stat__label">Spend, shared-services account</span><span class="ui-stat__range">Last 14 days</span></div>
-                <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>$16,380</span><span class="ui-chip ui-chip--plain ui-stat__delta">11% lower</span><span class="ui-stat__sub">after rightsizing</span></div>
-              </div>
-              <div class="ui-stat__chart">
-                <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
-                  <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
-                  <g class="ui-stat__bars"><rect rx="3" x="0.00" y="20" width="21.14" height="100"/><rect rx="3" x="29.14" y="24" width="21.14" height="96"/><rect rx="3" x="58.29" y="18" width="21.14" height="102"/><rect rx="3" x="87.43" y="22" width="21.14" height="98"/><rect rx="3" x="116.57" y="26" width="21.14" height="94"/><rect rx="3" x="145.71" y="21" width="21.14" height="99"/><rect rx="3" x="174.86" y="30" width="21.14" height="90"/><rect rx="3" x="204.00" y="36" width="21.14" height="84"/><rect rx="3" x="233.14" y="34" width="21.14" height="86"/><rect rx="3" x="262.29" y="38" width="21.14" height="82"/><rect rx="3" x="291.43" y="35" width="21.14" height="85"/><rect rx="3" x="320.57" y="40" width="21.14" height="80"/><rect rx="3" x="349.71" y="37" width="21.14" height="83"/><rect rx="3" x="378.86" y="41" width="21.14" height="79"/></g>
-                </svg>
-                <div class="ui-stat__axis" aria-hidden="true"><span>Oct 28</span><span>Nov 4</span><span>Today</span></div>
-              </div>
-            </div>
-          </div></div></div>
+          <div class="panel"><Film name="aws" label="Accounts land on a field below a control tower, guardrails go up around each unit, a security sweep covers every account, and the blocks rise to show each unit its spend" /></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section g2m" id="agents" aria-labelledby="agents-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="agents-h">AI agent platforms on Kubernetes</h2>
-          <p>Agents, tools and model calls run behind gateways that check identity outside the model.</p>
-        </div>
-        <ul class="rows">
-          <li><a class="rows__name link" href="/projects/governed-ai-agent-platform">Governed AI agent platform</a><p>18 MCP tool servers behind one gateway. My design, built by the team.</p></li>
-          <li><a class="rows__name link" href="/projects/agent-platform-blueprint">Agent platform blueprint</a><p>Agents that never hold more access than a person. A reference design, not yet built.</p></li>
-          <li><a class="rows__name link" href="/projects/credential-issuer">Credential issuer</a><p>Short-lived AWS and GitLab credentials for one user, issued after eight checks.</p></li>
-          <li><a class="rows__name link" href="/projects/cloud-dev-boxes">Cloud dev boxes</a><p>A sandbox for each engineer’s coding agents, live in non-production.</p></li>
-        </ul>
+  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Agents, pipelines and clouds</h2>
+        <p>Consulting, contract work or a full-time role, for teams on AWS, Azure or Google Cloud.</p>
       </div>
-      <div class="panel span-6 start-7" role="img" aria-label="An ops agent declines to show billing figures to a user without billing access, then lists the merge requests waiting on that user with a short-lived read-only GitLab token issued for them">
-        <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:460px;--ax:24px;--ay:48px;--ay-sm:24px" data-ui-loop>
-          <div class="ui ui-panel ui-chat" data-ui="chat">
-            <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ops agent</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
-            <div class="ui-chat__body">
-              <div class="ui-chat__day">Today, 9:41</div>
-              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">What did the payments account spend last week?</span></div>
-              <div class="ui-msg ui-msg--bot" data-chat-a>
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col">
-                  <span>I can’t show that: your sign-in has <b>no billing role</b>. Ask a billing viewer, or request the role.</span>
-                  <span><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Checked at the tool gateway</span></span>
-                </span>
-              </div>
-              <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Then which merge requests wait on my review?</span></div>
-              <div class="ui-msg ui-msg--bot">
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col">
-                  <span class="ui-chat__answer">Two wait on you in payments-api. <b>Bump Spring Boot to 3.4</b> and <b>Rotate the KMS key alias</b>.</span>
-                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Read-only GitLab token, yours</span><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v5.5l3.5 2"/><circle cx="8" cy="8" r="5.5"/></svg>Issued outside the model</span></span>
-                </span>
-              </div>
-            </div>
-            <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          </div>
-        </div></div>
+      <ul class="index">
+        {services.map(([name, line]) => (
+          <li><h3>{name}</h3><p>{line}</p></li>
+        ))}
+      </ul>
+      <div class="tools" role="img" aria-label="The tools Nathan works with">
+        {tools.map(([id, name]) => (
+          <div><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"><span class="t-label">{name}</span></div>
+        ))}
       </div>
     </div>
   </section>
@@ -393,10 +262,10 @@ const lanes = JSON.stringify({
         </div>
       </div>
         <div class="grid span-12 figures" data-moment="counter-rolls">
-          <div class="span-6 figures__lead"><p class="t-stat">35</p><p>.NET components on one pipeline</p></div>
+          <div class="span-6 figures__lead"><p class="t-stat">18</p><p>MCP tool servers on a platform I designed</p></div>
           <div class="span-2"><p class="t-stat">5</p><p class="t-small">AWS and Google Cloud certifications</p></div>
           <div class="span-2"><p class="t-stat">3</p><p class="t-small">clouds: AWS, Azure and Google Cloud</p></div>
-          <div class="span-2"><p class="t-stat">18</p><p class="t-small">MCP tool servers behind one gateway</p></div>
+          <div class="span-2"><p class="t-stat">35</p><p class="t-small">.NET components on one pipeline</p></div>
         </div>
     </div>
   </section>
@@ -405,17 +274,17 @@ const lanes = JSON.stringify({
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="brief-h">Send a platform project or a role</h2>
-          <p>Say what you run today and where releases get stuck. I work from Ho Chi Minh City, UTC+7.</p>
+          <h2 id="brief-h">Send an AI project or a role</h2>
+          <p>Say what you run today and what your agents or releases need. I work from Ho Chi Minh City, UTC+7.</p>
         </div>
-        <div class="panel brief-frame" role="img" aria-label="A project brief checklist: what you run, where releases stall, clouds and team size, and when to start">
+        <div class="panel brief-frame" role="img" aria-label="A project brief checklist: what you run, what you need, clouds and team size, and when to start">
           <div class="stage"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:40px;--ay-sm:24px" data-ui-still>
             <div class="ui ui-panel ui-checks" data-ui="checklist">
               <div class="ui-checks__head"><div class="ui-title">Project brief</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
               <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
               <ul class="ui-checks__list">
                 <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">What you run today</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">Where releases stall</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">What you need built</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">Clouds and team size</span></li>
                 <li class="ui-check is-done"><span class="ui-check__box" set:html={tick} /><span class="ui-check__label">When you want to start</span></li>
               </ul>

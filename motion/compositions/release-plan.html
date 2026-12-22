@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #rp-head { position: absolute; left: 80px; top: 64px; width: 800px; height: 168px; border-radius: 22px; background: var(--cream); color: var(--dark); }
+    #rp-head b { position: absolute; left: 44px; top: 0; font: 500 64px/164px var(--mono); letter-spacing: -0.04em; }
+    #rp-head .stack { position: absolute; right: 44px; top: 0; justify-items: end; font: 600 42px/168px var(--text); }
+    .rp-row { position: absolute; left: 80px; width: 800px; height: 168px; border-radius: 22px; background: var(--dark); color: var(--cream); }
+    .rp-row b { position: absolute; left: 44px; top: 0; font: 700 76px/162px var(--display); letter-spacing: -0.035em; }
+    .rp-row u { position: absolute; right: 40px; top: 38px; width: 92px; height: 92px; border-radius: 50%; border: 8px solid var(--slate); }
+    .rp-row s { position: absolute; right: 40px; top: 38px; width: 92px; height: 92px; border-radius: 50%; background: var(--green); color: var(--dark); display: grid; place-items: center; }
+    .rp-row s svg { width: 64px; height: 64px; }
+  </style>
+  <div id="root" class="film on-green" data-composition-id="release-plan" data-width="1040" data-height="1200">
+    <div class="film__stage" style="--w: 960; --h: 860">
+    <div id="rp-head"><b>2026.11</b><div class="stack"><span id="rp-h0">Draft</span><span id="rp-h1" class="rest">Approved</span></div></div>
+    <div class="rp-row" id="rp-0" style="top: 252px"><b>Scope</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
+    <div class="rp-row" id="rp-1" style="top: 440px"><b>Rollback</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
+    <div class="rp-row" id="rp-2" style="top: 628px"><b>CAB slot</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
+    </div>
+  </div>
+  <script>
+    // the markup is the finished frame: a film leaves it, plays, and comes back to it
+    const tl = gsap.timeline({ paused: true });
+    const show = (el, at) => tl.fromTo(el, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "none", immediateRender: false }, at);
+    const hide = (el, at) => tl.to(el, { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "none" }, at);
+    tl.to(".rp-row s", { scale: 0, duration: 0.25, stagger: 0.05, ease: "power2.in" }, 0.45);
+    hide("#rp-h1", 0.5);
+    show("#rp-h0", 0.62);
+    [1.4, 2.1, 2.8].forEach((at, i) => {
+      tl.to(`#rp-${i}`, { x: 28, duration: 0.14, ease: "power2.out" }, at);
+      tl.to(`#rp-${i}`, { x: 0, duration: 0.4, ease: "expo.out" }, at + 0.14);
+      tl.to(`#rp-${i} s`, { scale: 1, duration: 0.4, ease: "expo.out" }, at + 0.06);
+    });
+    hide("#rp-h0", 3.4);
+    show("#rp-h1", 3.5);
+    tl.to({}, { duration: 0.1 }, 4.9);
+    window.__timelines["release-plan"] = tl;
+  </script>
+</template>

@@ -8,16 +8,21 @@ interface Props {
   flow?: string[];
 }
 const { back, title, meta, lead, flow } = Astro.props;
+// rendered once: a second pass would come without the film's script
+const film = (await Astro.slots.render('film'))?.trim();
 ---
 
 <section class="section article" aria-labelledby="article-h">
   <header class="article__head ground-brand">
     <div class="wrap">
       <a class="link" href={back.href}>{back.label}</a>
-      <h1 id="article-h">{title}</h1>
-      <div class="grid article__sub">
-        {lead && <p class="t-lead span-7">{lead}</p>}
-        {meta && <p class="span-4 start-9">{meta}</p>}
+      <div class:list={{ 'article__top': film }}>
+        <h1 id="article-h">{title}</h1>
+        <div class="grid article__sub">
+          {lead && <p class="t-lead span-7">{lead}</p>}
+          {meta && <p class="span-4 start-9">{meta}</p>}
+        </div>
+        {film && <div class="article__film" set:html={film} />}
       </div>
       {flow && (
         <ol class="flow" aria-label="The steps, in order">
@@ -37,6 +42,14 @@ const { back, title, meta, lead, flow } = Astro.props;
   .article h1 { line-height: .98; letter-spacing: var(--display-tracking-xl); max-width: 16ch; margin: var(--s-6) 0; }
   .article__sub { align-items: end; }
   .article__sub p { max-width: 60ch; font-weight: 500; }
+  /* a project with a film shows it beside its title */
+  .article__film { position: relative; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 5 / 4; margin-top: var(--s-6); }
+  @media (min-width: 1024px) {
+    .article__top { display: grid; grid-template: auto 1fr / minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--s-7); }
+    .article__film { grid-area: 1 / 2 / 3; margin: 0; align-self: end; }
+    .article__top .article__sub { display: block; align-self: end; }
+    .article__top .article__sub p + p { margin-top: var(--s-4); }
+  }
   /* the project's own pipeline, drawn from its steps: one bar, each step pointing into the next */
   .flow { display: flex; margin-top: var(--s-7); padding: 0; list-style: none; --tip: 18px; }
   .flow > li { flex: 1 1 0; display: flex; align-items: center; min-height: 72px; padding: var(--s-3) var(--s-4) var(--s-3) calc(var(--tip) + var(--s-4));

@@ -1,0 +1,234 @@
+---
+// The governed platform as its project page describes it: an ordered list drawn as a diagram.
+// With JavaScript a visitor also sends an example request through it and sees which check stops it.
+const boxes = [
+  ['Callers', 'People signed in with Microsoft Entra ID, and a Teams bot.'],
+  ['agentgateway', 'The app role decides who reaches which agent.', true],
+  ['Agents', 'kagent, in a sandbox of its own for each session.'],
+  ['agentgateway', 'For tool calls: a signed token, then where the agent runs.', true],
+  ['18 MCP tool servers', 'The tools agents call over MCP.'],
+  ['LiteLLM', 'For model calls: budgets, personal data masked, a Langfuse trace.', true],
+  ['Amazon Bedrock', 'Over AWS PrivateLink, never the public internet.'],
+] as const;
+const people = ['Finance', 'Developer'];
+const requests = [
+  ['cost', 'Which account costs the most?'],
+  ['reply', 'Draft a reply to Anna Lee'],
+  ['drop', 'Delete the old log bucket'],
+];
+---
+
+<section class="section" id="architecture" aria-labelledby="architecture-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="architecture-h">How the agent platform fits together</h2>
+      <p>My design for an enterprise team on Amazon EKS, built and rolled out by the team. The green boxes are checks that run outside the model.</p>
+    </div>
+    <div class="arch on-cream">
+      <div class="arch__ask" hidden>
+        <div role="group" aria-label="Who asks">
+          <span aria-hidden="true">Ask as</span>
+          {people.map((who, i) => <button type="button" data-who={who} aria-pressed={i === 0 ? 'true' : 'false'}>{who}</button>)}
+        </div>
+        <div role="group" aria-label="Send an example request">
+          {requests.map(([id, text]) => <button type="button" class="arch__request" data-request={id} aria-pressed="false">{text}</button>)}
+        </div>
+      </div>
+      <div class="arch__stage">
+        <div class="arch__flow">
+          <i class="arch__dot" aria-hidden="true"></i>
+          <ol>
+            {boxes.map(([name, line, check]) => (
+              <li class:list={{ 'is-check': check }}>
+                <b>{name}</b>
+                <div><span class="arch__line">{line}</span><span class="arch__note"></span></div>
+                {check && <svg viewBox="0 0 16 16" aria-hidden="true"><path class="arch__yes" d="m3.5 8.4 2.8 2.8 6.2-6.4" /><path class="arch__no" d="m4.5 4.5 7 7m0-7-7 7" /></svg>}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="arch__end" hidden>
+          <p role="status">Pick an example request and watch which checks it passes.</p>
+          <button type="button" data-reset>Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* one path in, then a branch to the tools and one to the models; it runs down on a narrow screen */
+  .section-head, .section-head p { max-width: none; }
+  .arch { --cream: var(--p-ink); --ink: var(--p-bg); --idle: #b4b5b0; --stop: #ff5555; --gap: 24px;
+    position: relative; overflow: hidden; border-radius: var(--r-md); padding: var(--s-5) var(--s-4); color: var(--ink); display: grid; gap: var(--s-5); }
+  .arch__ask, .arch__stage { position: relative; }
+  .arch__ask:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  .arch__ask > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-weight: 600; }
+  .arch button { min-height: 44px; padding: 0 var(--s-4); border: 3px solid var(--ink); border-radius: var(--r-md); background: #fff; color: var(--ink); font: 600 var(--t-body)/1.2 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .arch .arch__request { border-radius: 20px 20px 20px 4px; font-family: var(--font-mono); font-weight: 500; letter-spacing: -0.03em; text-align: left; }
+  .arch button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .arch button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (hover: hover) { .arch button:not([aria-pressed="true"]):hover { background: var(--p-accent); } }
+
+  .arch__stage { display: grid; gap: var(--s-2); }
+  .arch__stage, .arch__end, li { scroll-margin-block: calc(var(--nav) + 4px) 4px; }
+  .arch__flow { position: relative; isolation: isolate; }
+  ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-3); row-gap: var(--gap); }
+  li { position: relative; display: grid; align-content: center; gap: var(--s-2); padding: var(--s-3) clamp(8px, 3vw, 20px); border-radius: var(--r-md); background: var(--ink); color: var(--cream); font-size: var(--t-small); line-height: 1.4; transition: background-color .15s; }
+  .is-check { background: var(--p-accent); color: var(--ink); }
+  b { font: var(--display-weight) clamp(15px, 4.3vw, 22px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  li:nth-child(-n + 3) { grid-column: 1 / -1; }
+  li:nth-child(4) { grid-area: 4 / 1; }
+  li:nth-child(5) { grid-area: 5 / 1; }
+  li:nth-child(6) { grid-area: 4 / 2; }
+  li:nth-child(7) { grid-area: 5 / 2; }
+  /* the connector into a box: a line across the gap and its arrowhead, under the dot that runs along it */
+  li + li::before, li + li::after { content: ""; position: absolute; z-index: -1; border: 0 solid var(--wire, var(--ink)); left: 50%; translate: -50% 0; transition: border-color .25s; }
+  li + li::before { bottom: 100%; height: var(--gap); border-left-width: 3px; }
+  li + li::after { bottom: calc(100% + 5px); width: 11px; height: 11px; border-width: 0 3px 3px 0; rotate: 45deg; }
+  .arch__dot { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--p-accent); border: 4px solid var(--ink); opacity: 0; }   /* shown by its own keyframes, so only while it moves */
+  .arch__flow:not(.is-live) .arch__dot { visibility: hidden; }
+
+  /* a request on its way: boxes it has not reached are hollow; what happened in a box replaces its description */
+  li > div { display: grid; }
+  li > div > span { grid-area: 1 / 1; }
+  li.is-on .arch__line { visibility: hidden; }
+  .arch__note { font-weight: 600; }
+  .is-live li:not(.is-on) { --wire: var(--idle); background: var(--cream); color: var(--ink); box-shadow: inset 0 0 0 3px var(--idle); }
+  .is-live li.is-stop { --wire: var(--stop); background: var(--stop); color: var(--ink); }
+  li svg { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  li.is-on svg { opacity: 1; }
+  li.is-stop .arch__yes, li:not(.is-stop) .arch__no { display: none; }
+  .arch__end:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 90px; }
+  .arch__end p { font: 600 var(--t-body)/1.4 var(--font-text); }
+  .arch__stage:not(:has(.is-live)) [data-reset] { visibility: hidden; }
+
+  @media (min-width: 640px) { .arch__stage { gap: var(--s-4); } .arch__end:not([hidden]) { min-height: 60px; } .arch__end p { font-size: var(--t-lead); } }
+  @media (min-width: 1200px) {
+    .arch { --gap: 48px; padding: var(--s-5); }
+    ol { grid-template: 1fr 1fr / repeat(5, minmax(0, 1fr)); gap: var(--s-4) var(--gap); }
+    b { font-size: clamp(19px, 1.55vw, 22px); }
+    li { padding-block: var(--s-4); font-size: var(--t-body); }
+    li:nth-child(1) { grid-area: 1 / 1 / 3; }
+    li:nth-child(2) { grid-area: 1 / 2 / 3; }
+    li:nth-child(3) { grid-area: 1 / 3 / 3; }
+    li:nth-child(4) { grid-area: 1 / 4; }
+    li:nth-child(5) { grid-area: 1 / 5; }
+    li:nth-child(6) { grid-area: 2 / 4; }
+    li:nth-child(7) { grid-area: 2 / 5; }
+    li + li::before, li + li::after { left: auto; bottom: auto; top: 50%; translate: 0 -50%; }
+    li + li::before { right: 100%; width: var(--gap); height: 0; border-width: 3px 0 0; }
+    li + li::after { right: calc(100% + 5px); rotate: -45deg; }
+  }
+</style>
+
+<script>
+  type Step = [box: number, note: string, stop?: 'stop'];
+  // the boxes by their place in the list, and the box each one is reached from
+  const [CALLER, GATE, AGENT, TOOL_GATE, TOOLS, LITELLM, BEDROCK] = [0, 1, 2, 3, 4, 5, 6];
+  const reachedFrom = [-1, CALLER, GATE, AGENT, TOOL_GATE, AGENT, LITELLM];
+  const HOP = 420, BACK = 240, READ = 560;
+
+  function route(request: string, who: string): { steps: Step[]; end: string } {
+    const asks: Step = [CALLER, `${who} sends the request.`];
+    const agent: Step[] = [[GATE, 'This role may use the agent.'], [AGENT, 'Starts in its own sandbox.']];
+    const clean: Step = [LITELLM, 'Within budget, nothing to mask.'];
+    if (request === 'cost' && who !== 'Finance') return {
+      steps: [asks, [GATE, 'No role for the cost agent.', 'stop']],
+      end: 'Refused at the first gateway. Without the role, the agent never starts.' };
+    if (request === 'cost') return {
+      steps: [asks, ...agent, clean, [BEDROCK, 'The model asks for the cost tool.'], [TOOL_GATE, 'Token valid, tool allowed here.'], [TOOLS, 'The cost tool answers.']],
+      end: 'Answered. All three checks passed, and none of them was left to the model.' };
+    if (request === 'reply') return {
+      steps: [asks, ...agent, [LITELLM, 'Anna Lee becomes <PERSON>.'], [BEDROCK, 'Drafts it without the name.']],
+      end: 'Answered. The name was masked before the prompt left the cluster.' };
+    return {
+      steps: [asks, ...agent, clean, [BEDROCK, 'The model picks the delete tool.'], [TOOL_GATE, 'Not allowed where this agent runs.', 'stop']],
+      end: 'Refused at the tool gateway. The model picked the tool, but it does not decide.' };
+  }
+
+  const arch = document.querySelector<HTMLElement>('.arch')!;
+  const one = <T extends HTMLElement>(q: string) => arch.querySelector<T>(q)!;
+  const flow = one('.arch__flow'), stage = one('.arch__stage'), dot = one('.arch__dot'), end = one('[role="status"]');
+  const boxes = [...arch.querySelectorAll<HTMLElement>('li')];
+  const wide = matchMedia('(min-width: 1200px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const idle = end.textContent;
+  let run = 0;   // the latest run; an older one stops at its next step
+  let follow = true;   // the page keeps the request in view until the visitor scrolls
+  ['wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, () => { follow = false; }, { passive: true }));
+
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const centre = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect(), f = flow.getBoundingClientRect();
+    return { x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2 };
+  };
+  const move = (a: { x: number; y: number }, b: { x: number; y: number }, duration: number, zIndex = 0) =>
+    dot.animate([a, b].map(({ x, y }) => ({ translate: `${x}px ${y}px`, zIndex, opacity: 1 })), { duration, easing: 'ease-in-out' }).finished;
+  // along the connector that ends at the later box of the two, from under one box to under the other
+  const hop = (from: number, to: number, duration: number) => {
+    const box = boxes[Math.max(from, to)], near = centre(box), far = { ...near };
+    const gap = parseFloat(getComputedStyle(arch).getPropertyValue('--gap')), radius = dot.offsetWidth / 2;
+    const [axis, half] = wide.matches ? ['x', box.offsetWidth / 2] as const : ['y', box.offsetHeight / 2] as const;
+    near[axis] += radius - half;
+    far[axis] -= half + gap + radius;
+    return to > from ? move(far, near, duration) : move(near, far, duration);
+  };
+  const show = (el: HTMLElement) => {
+    if (follow) el.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+  };
+  const clear = () => {
+    boxes.forEach((box) => { box.classList.remove('is-on', 'is-stop'); box.querySelector('.arch__note')!.textContent = ''; });
+    end.textContent = '';
+  };
+
+  async function send(button: HTMLElement) {
+    const mine = ++run;
+    const who = one('[data-who][aria-pressed="true"]').dataset.who!;
+    const { steps, end: outcome } = route(button.dataset.request!, who);
+    clear();
+    flow.classList.add('is-live');
+    follow = true;
+    show(stage);
+    let at = -1;
+    for (const [box, note, stop] of steps) {
+      if (!reduced.matches) {
+        if (at < 0) await move(centre(button), centre(boxes[box]), HOP, 1);   // over the boxes, from the button pressed
+        // the answer comes back to where the next branch starts
+        for (; at >= 0 && at !== reachedFrom[box] && mine === run; at = reachedFrom[at]) await hop(at, reachedFrom[at], BACK);
+        if (at >= 0 && mine === run) await hop(at, box, HOP);
+      }
+      if (mine !== run) return;
+      show(boxes[box]);
+      boxes[box].querySelector('.arch__note')!.textContent = note;
+      boxes[box].classList.add('is-on');
+      boxes[box].classList.toggle('is-stop', !!stop);
+      if (!reduced.matches) {
+        if (stop) boxes[box].animate({ translate: ['0', '-7px', '6px', '-4px', '3px', '0'] }, 380);
+        await wait(READ);
+      }
+      if (mine !== run) return;
+      at = box;
+    }
+    end.textContent = outcome;
+    show(one('.arch__end'));
+  }
+
+  const press = (button: HTMLElement, group: string) =>
+    arch.querySelectorAll(group).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  arch.addEventListener('click', (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!button) return;
+    if (button.dataset.request) { press(button, '[data-request]'); send(button); }
+    else if (button.dataset.who) {
+      press(button, '[data-who]');
+      const again = arch.querySelector<HTMLElement>('[data-request][aria-pressed="true"]');
+      if (again) send(again);
+    } else {
+      run++; clear(); flow.classList.remove('is-live'); end.textContent = idle;
+      arch.querySelectorAll('[data-request]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      one('[data-request]').focus({ preventScroll: true });
+    }
+  });
+  arch.querySelectorAll('[hidden]').forEach((el) => el.removeAttribute('hidden'));
+</script>
