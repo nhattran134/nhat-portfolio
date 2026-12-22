@@ -14,7 +14,6 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
     <link rel="modulepreload" href="/assets/moments/moments.js">
     <link rel="modulepreload" href="/assets/moments/lib.js">
     <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
-    <link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
     <style is:inline>
       /* the hero set wide: the headline across the container, its line and buttons under it, then the
          film from edge to edge down to the fold */
@@ -28,8 +27,6 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       .hero--wide .hero__text > * { margin: 0; }
       .hero--wide h1 { font-size: var(--t-h1); line-height: .96; }
       .hero--wide .hero__lead { max-width: 60ch; }
-      .hero--wide .hero__do { display: grid; gap: var(--s-4); }
-      .hero--wide .hero__do > * { margin: 0; }
       .hero--wide .hero__art { flex: 1 0 200px; height: auto; margin: 0 calc(50% - 50vw); border-radius: 0; --edge: max(var(--gut), calc(50vw - var(--container) / 2)); }
       /* the pause disc sits on the film's light grounds: its focus ring takes the dark ink there */
       .hero__art > .film__pause:focus-visible { outline-color: var(--p-inv-ink); }
@@ -55,13 +52,10 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       <div class="hero__text grid">
         <h1 id="hero-h">AI agent platforms for enterprise teams</h1>
         <p class="hero__lead">I’m Nathan Tran, a platform engineer in Ho Chi Minh City. I design platforms where agents work in sandboxes, prove who they act for, and ship through the same checks as people.</p>
-        <div class="hero__do">
-          <div class="btn-row"><a class="btn btn--primary" href="#brief">Send a brief<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#agents">See the platforms</a></div>
-          <p class="hero__proof">The film shows my agent platform blueprint, a design not yet built.</p>
-        </div>
+        <div class="hero__do btn-row"><a class="btn btn--primary" href="#brief">Send a brief<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#agents">See the platforms</a></div>
       </div>
       <div class="hero__art">
-        <Film name="hero" loop label="My agent platform blueprint, a design not yet built: someone asks an agent to upgrade worker to 1.8.1. The agent edits it in a sandbox and opens a merge request, which passes Checkov, Trivy and OPA, waits for a person to approve it, and goes to dev, staging and production" />
+        <Film name="hero" loop label="My agent platform blueprint: someone asks an agent to upgrade worker to 1.3.4. The agent edits it in a sandbox and opens a merge request, which passes Checkov, Trivy and OPA, waits for a person to approve it, and goes to dev, staging and production" />
       </div>
     </div></div>
   </section>
