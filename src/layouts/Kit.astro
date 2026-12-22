@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
 <meta property="og:image" content={shareURL}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href={canonicalURL}>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=nt" type="image/svg+xml">
 <meta name="theme-color" content="#282a36">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -82,6 +82,18 @@ html { scrollbar-color: var(--p-surface) var(--p-bg); accent-color: var(--p-acce
 input, textarea, select { caret-color: var(--p-accent); }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 .nav__logo { font-weight: 700; }
+/* the NT mark: a pipeline that ends in a live endpoint */
+@media (min-width: 640px) { .nav__logo .nav__mark { height: 32px; } }
+.nav__node { fill: var(--p-bg); stroke: var(--p-accent); transform-box: fill-box; transform-origin: center; }
+/* it draws itself when the home page opens and when the logo is pointed at; the endpoint goes live last */
+@media (prefers-reduced-motion: no-preference) {
+  .is-drawing .nav__nt path { stroke-dasharray: 1 2; animation: nt-draw .5s .15s var(--ease) backwards; }
+  .is-drawing .nav__nt path:nth-child(2) { animation-duration: .25s; animation-delay: .6s; }
+  .is-drawing .nav__nt path:nth-child(3) { animation-duration: .25s; animation-delay: .8s; }
+  .is-drawing .nav__node { animation: nt-live .9s .5s var(--ease) backwards; }
+}
+@keyframes nt-draw { from { stroke-dashoffset: 1.2; } }
+@keyframes nt-live { 0% { scale: 0; stroke: var(--p-ink); } 25%, 60% { scale: 1; stroke: var(--p-ink); } 75% { scale: 1.4; stroke: var(--p-accent); } }
 /* a title that links: the arrow follows its last word when it wraps, the colour carries the hover */
 #top :is(.rows__name.link, h3 > .link) { display: inline-block; text-wrap: balance; background: none; text-decoration: none; transition: color var(--dur) var(--ease); }
 #top h3 > .link { font-weight: inherit; }
@@ -93,7 +105,7 @@ footer.closing .close__word { font-size: clamp(56px, 16.1vw, 234px); line-height
 @media (max-width: 639px) { footer.closing .close__word { width: min-content; white-space: normal; font-size: 25.5vw; padding-bottom: 18px; } }
 .footer__legal .socials a { justify-content: center; }
 /* under 360px the name, the main button and the menu need the mark's room in the bar */
-@media (max-width: 359px) { .nav__bar .nav__logo .mark { display: none; } }
+@media (max-width: 359px) { .nav__mark { display: none; } }
 </style>
 <slot name="head" />
 <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
@@ -103,17 +115,17 @@ footer.closing .close__word { font-size: clamp(56px, 16.1vw, 234px); line-height
 <body>
 <!-- type: software (a platform engineer whose subject is developer tooling and AI agent platforms)
      deal: hero collage set wide (the headline over a full-width band), nav nav-mega, close close-word, footer footer-dark,
-     rhythm brand-band (#experience), buttons arrow, mark stack, type funnel, radius sharp, lit ground the accent;
+     rhythm brand-band (#experience), buttons arrow, mark NT, type funnel, radius sharp, lit ground the accent;
      colours from the Dracula editor theme through start.mjs brand (#282a36 ground, #44475a panels, #f8f8f2
      text, one accent: its green #50fa7b; its purple and pink stay out, the skill bans violet)
      films: HyperFrames compositions in motion/, played live by Film.astro (hero, releases, work, agents)
-     moments: pinned-chapters in #releases, counter-rolls on the figures in #experience;
+     moments: pinned-chapters in #releases;
      loops: the hero film only; the others play once each time they come into view, then rest;
      project cards play only while pointed at -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href={home ? '#top' : '/'}><span class="mark" data-mark="stack" aria-hidden="true"></span>Nathan Tran</a>
+    <a class="nav__logo" href={home ? '#top' : '/'}><svg class:list={['nav__mark', home && 'is-drawing']} viewBox="53 53 406 406" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="22" d="M64 64H448V448H64z"/><g class="nav__nt" stroke="currentColor" stroke-width="30" stroke-linecap="square"><path pathLength="1" d="M150 356V170L330 348"/><path pathLength="1" d="M330 348V154"/><path pathLength="1" d="M278 154H386"/></g><circle class="nav__node" cx="330" cy="348" r="28" stroke-width="22"/></svg>Nathan Tran</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href={to('agents')}>AI agents</a></div>
       <div class="nav__item"><a class="nav__link" href={to('releases')}>Releases</a></div>
@@ -123,7 +135,7 @@ footer.closing .close__word { font-size: clamp(56px, 16.1vw, 234px); line-height
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">AI agents</p>
-              <a href="/projects/governed-ai-agent-platform">Governed agent platform<span>18 MCP tool servers on EKS</span></a>
+              <a href="/projects/governed-ai-agent-platform">Governed agent platform<span>Every call checked, on EKS</span></a>
               <a href="/projects/agent-platform-blueprint">Agent platform blueprint<span>Coding, user and ops agents</span></a>
               <a href="/projects/credential-issuer">Credential issuer<span>Per-user AWS and GitLab access</span></a>
               <a href="/projects/cloud-dev-boxes">Cloud dev boxes<span>A sandbox per engineer on EKS</span></a>
@@ -197,6 +209,12 @@ footer.closing .close__word { font-size: clamp(56px, 16.1vw, 234px); line-height
   </div>
 </footer>
 
+<script>
+  const logo = document.querySelector('.nav__logo')!, mark = logo.querySelector('.nav__mark')!;
+  for (const event of ['pointerenter', 'focus']) logo.addEventListener(event, () => mark.classList.add('is-drawing'));
+  // the endpoint finishes last; then the mark is ready to draw again
+  mark.addEventListener('animationend', (e) => { if ((e as AnimationEvent).animationName === 'nt-live') mark.classList.remove('is-drawing'); });
+</script>
 <script type="module" is:inline src="/assets/system.js"></script>
 <script type="module" is:inline src="/assets/motion/motion.js"></script>
 <script type="module" is:inline src="/assets/layout/layout.js"></script>

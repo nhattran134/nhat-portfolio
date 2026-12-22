@@ -15,7 +15,7 @@ const ai = entry.data.tags.includes('AI Agents');
 ---
 
 <Kit title={`${entry.data.title}: ${ai ? 'an AI agent' : 'a pipeline'} project by Nathan Tran`} description={entry.data.description}>
-  <Article back={ai ? { href: '/#agents', label: 'All AI agent projects' } : { href: '/#work', label: 'All pipeline projects' }} title={entry.data.title} meta={entry.data.tags.join(', ')} lead={entry.data.description} flow={entry.data.flow}>
+  <Article back={ai ? { href: '/#agents', label: 'AI agent projects' } : { href: '/#work', label: 'Pipeline projects' }} title={entry.data.title} meta={entry.data.tags.join(', ')} lead={entry.data.description} flow={entry.data.flow}>
     {entry.id === 'aws-landing-zone' && <Film slot="film" name="aws" label="Accounts land on a field below a control tower, guardrails go up around each unit, a security sweep covers every account, and the blocks rise to show each unit its spend" />}
     <Content />
   </Article>

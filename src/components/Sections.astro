@@ -22,8 +22,8 @@ const certs = [
   ['aws', 'AWS Certified Solutions Architect', 'Professional'],
   ['aws', 'AWS Certified DevOps Engineer', 'Professional'],
   ['aws', 'AWS Certified Developer', 'Associate'],
-  ['google-cloud', 'Google Cloud Professional Cloud Developer', 'Professional'],
-  ['google-cloud', 'Google Cloud Professional Cloud Architect', 'Professional'],
+  ['google-cloud', 'Google Cloud Professional Cloud DevOps Engineer', 'Professional'],
+  ['kubernetes', 'CKA: Certified Kubernetes Administrator', 'CNCF'],
   ['mongodb', 'MongoDB Associate Developer', 'Associate'],
 ];
 
@@ -80,20 +80,11 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
   }
   #agents .panel { --p-h: 540px; align-self: stretch; }
   #agents .rows__name, #experience .rows__name { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
-  /* experience: the page's one green field, one figure far larger than the rest */
+  /* experience: the page's one green field */
   #agents .section-head, #experience .section-head { margin-bottom: var(--s-5); }
   #agents .rows > li, #experience .rows > li { padding-block: var(--s-3); }
-  #experience .frame { align-self: stretch; padding-block: var(--s-5); }
-  .figures { align-items: start; row-gap: var(--s-5); }
-  /* no tracking on the rolling digits: each sits in a clipped column, so tracking would cut it */
-  .figures .t-stat { font-size: var(--t-h2); letter-spacing: 0; }
-  .figures .mo-cr__col + .mo-cr__col { margin-left: -0.05em; }
-  #experience .frame { --surface: var(--p-bg); }
+  #experience .frame { --surface: var(--p-bg); align-self: stretch; padding-block: var(--s-5); }
   #experience .ic-row__title { white-space: normal; }
-  .figures > .figures__lead { display: grid; gap: var(--s-2); }
-  .figures > .figures__lead .t-stat { font-size: clamp(144px, 12vw, 200px); line-height: .78; }
-  .figures > .figures__lead p + p { font: 700 var(--t-h3)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
-  .figures p + p { font-weight: 500; color: var(--ink); }
   .brief-frame { --p-h: 260px; margin-top: var(--s-6); }
   /* the 230px checklist in the middle of its panel, its head always in view */
   #brief .stage > .at-rise { top: max(24px, 50% - 115px); }
@@ -103,6 +94,11 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23f8f8f2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right var(--s-4) center; background-size: 16px; }
   @media (min-width: 1024px) {
+    /* the roles stand on the section's foot, the certifications take its whole height */
+    #experience > .wrap { align-content: stretch; }
+    #experience > .wrap > * { max-height: 50rem; }   /* a very tall screen does not pull them apart */
+    #experience .span-5 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+    #experience .ic-list { height: 100%; grid-auto-rows: 1fr; }
     /* both columns run to the section's foot: the message field and the checklist panel take the height */
     #brief > .wrap { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
     #brief .span-5, #brief .form { align-self: stretch; }
@@ -121,7 +117,13 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
   /* sections planned again for the upright tablet */
   @media (min-width: 640px) and (max-width: 1023px) {
     main > #releases[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100svh); }
-    #work .panel { --p-h: 240px; }
+    #work .panel { --p-h: 340px; }
+  }
+  /* below the desktop these two are as tall as their content, not a whole number of screens */
+  @media (max-width: 1023px) {
+    main > :is(#work, #experience) { height: auto; min-height: 0; }
+    #work .grid { row-gap: var(--s-6); }
+    main > #work > .wrap { height: auto; display: grid; grid-template-rows: auto auto; row-gap: var(--s-6); }
   }
   /* the phone: shorter panels, the card lines left to the project pages */
   @media (max-width: 639px) {
@@ -130,9 +132,6 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
     #releases .mo-pc__step p { font-size: var(--t-body); }
     .index > li { padding-block: var(--s-5); }
     #agents .section-head { margin-bottom: var(--s-4); }
-    /* the lead figure takes the phone's width, its line under it */
-    .figures { margin-top: var(--s-7); row-gap: var(--s-6); }
-    .figures > .figures__lead .t-stat { font-size: 62vw; }
     /* the checklist panel fills the first phone screen of the form section */
     #brief .span-5 { display: flex; flex-direction: column; }
     #brief .brief-frame { flex: 1 1 auto; --p-h: auto; }
@@ -151,9 +150,8 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
           <p>Agents, tools and model calls run behind gateways that check identity outside the model. The stack is kagent, MCP, LiteLLM and Amazon Bedrock on EKS.</p>
         </div>
         <ul class="rows">
-          <li><a class="rows__name link" href="/projects/governed-ai-agent-platform">Governed AI agent platform</a><p>18 MCP tool servers behind one gateway. My design, built by the team.</p></li>
-          <li><a class="rows__name link" href="/projects/agent-platform-blueprint">Agent platform blueprint</a><p>Agents that never hold more access than a person. A reference design, not yet built.</p></li>
-          <li><a class="rows__name link" href="/projects/credential-issuer">Credential issuer</a><p>Short-lived AWS and GitLab credentials for one user, issued after eight checks.</p></li>
+          <li><a class="rows__name link" href="/projects/credential-issuer">Credential issuer</a><p>Short-lived AWS and GitLab credentials for one user, checked outside the model.</p></li>
+          <li><a class="rows__name link" href="/projects/governed-ai-agent-platform">Governed AI agent platform</a><p>Personal data is masked before a prompt leaves the cluster. My design, built by the team.</p></li>
           <li><a class="rows__name link" href="/projects/cloud-dev-boxes">Cloud dev boxes</a><p>A sandbox for each engineer’s coding agents, live in non-production.</p></li>
         </ul>
       </div>
@@ -176,7 +174,7 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
           <li class="mo-pc__step">
             <h3>Pass 3 security gates</h3>
             <p>Checkov reads the Terraform, Trivy the images and OPA the house rules. One failed gate stops the run.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit"><Film name="release-gates" label="worker 1.8.1 drops through three gates, Checkov, Trivy and OPA, and each one is ticked off" /></figure>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><Film name="release-gates" label="worker 1.3.4 drops through three gates, Checkov, Trivy and OPA, and each one is ticked off" /></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Deploy the release, then watch it</h3>
@@ -196,23 +194,18 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
           <h2 id="work-h">Platform engineering projects</h2>
         </div>
         <div class="grid">
-          <article class="card card--row card--open span-6">
+          <article class="card card--row card--open span-12">
             <h3><a class="link" href="/projects/bdo-crm-pipeline">Builds what changed on GitHub Actions</a></h3>
             <p>35 .NET components from one repository: a version for each, one tested package promoted between environments, and rollback through Git.</p>
             <div class="panel"><Film name="dotnet" label="One push, 35 components checked, three of them built" /></div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a class="link" href="/projects/terraform-blueprint">Runs Terraform on AWS and Azure</a></h3>
-            <p>Plan, scan and apply as reusable workflows that sign in with OIDC and wait for an approval before they change anything.</p>
-            <div class="panel"><Film name="terraform" label="A Terraform plan is drawn like a floor plan, approved by a person, then applied room by room" /></div>
           </article>
         </div>
       </div>
       <div class="grid">
         <article class="card card--row card--open span-6">
-          <h3><a class="link" href="/projects/java-maven-pipeline">Ships Java services to Kubernetes</a></h3>
-          <p>Maven builds on GitHub Actions or GitLab CI, with image scans on the way and a reviewer before production.</p>
-          <div class="panel"><Film name="java" label="A ship takes on the build, quality and image stages, waits for a review, then deploys" /></div>
+          <h3><a class="link" href="/projects/terraform-blueprint">Runs Terraform on AWS and Azure</a></h3>
+          <p>Plan, scan and apply as reusable workflows that sign in with OIDC and wait for an approval before they change anything.</p>
+          <div class="panel"><Film name="terraform" label="A Terraform plan is drawn like a floor plan, approved by a person, then applied room by room" /></div>
         </article>
         <article class="card card--row card--open span-6">
           <h3><a class="link" href="/projects/aws-landing-zone">Sets up AWS landing zones with Terraform</a></h3>
@@ -242,7 +235,7 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
     </div>
   </section>
 
-  <section class="section ground-brand" style="--hm: 2" id="experience" aria-labelledby="experience-h">
+  <section class="section ground-brand" id="experience" aria-labelledby="experience-h">
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
@@ -254,19 +247,13 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 
           <li><span class="rows__name">FPT Software</span><p>DevOps and SRE: Terraform on AWS, an Azure IoT platform, Jenkins and on-call incidents.</p><span class="rows__value">2020 to 2024</span></li>
         </ul>
       </div>
-      <div class="frame ground-base span-6 start-7" role="img" aria-label="Six cloud and database certifications">
+      <div class="frame ground-base span-6 start-7">
         <div class="ic-list">
           {certs.map(([id, name, level]) => (
             <div class="ic-row"><span class="ic-tile ic-tile--40"><img loading="lazy" decoding="async" class="ic ic-40" data-icon={id} src={`/assets/icons/${id}.svg`} alt="" width="40" height="40"></span><div class="ic-row__main"><span class="ic-row__title">{name}</span><span class="ic-row__meta">{level}</span></div></div>
           ))}
         </div>
       </div>
-        <div class="grid span-12 figures" data-moment="counter-rolls">
-          <div class="span-6 figures__lead"><p class="t-stat">18</p><p>MCP tool servers on a platform I designed</p></div>
-          <div class="span-2"><p class="t-stat">5</p><p class="t-small">AWS and Google Cloud certifications</p></div>
-          <div class="span-2"><p class="t-stat">3</p><p class="t-small">clouds: AWS, Azure and Google Cloud</p></div>
-          <div class="span-2"><p class="t-stat">35</p><p class="t-small">.NET components on one pipeline</p></div>
-        </div>
     </div>
   </section>
 

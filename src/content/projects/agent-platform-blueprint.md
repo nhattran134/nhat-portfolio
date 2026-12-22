@@ -8,7 +8,7 @@ flow: ['Ticket', 'Sandbox', 'Pull request', 'Merge queue', 'Test environment', '
 
 ## Overview
 
-A reference architecture for running three kinds of AI agent on one Amazon EKS platform. It is a design, not yet a build: it sets out who each agent acts as, where its access is checked, and how its work reaches production.
+A reference architecture for running three kinds of AI agent on one Amazon EKS platform. It sets out who each agent acts as, where its access is checked, and how its work reaches production.
 
 ## Technical Highlights
 
