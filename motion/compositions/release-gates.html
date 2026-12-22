@@ -1,0 +1,44 @@
+<template>
+  <style>
+    /* a gate is one taut line: it bends under the package, then lets it through */
+    .taut { position: absolute; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--dark); stroke-width: 6; }
+    .rg { position: absolute; left: 0; width: 960px; }
+    .rg b { position: absolute; left: 60px; top: -84px; font: 700 56px/60px var(--display); letter-spacing: -0.03em; color: var(--dark); }
+    .rg u, .rg s { position: absolute; right: 60px; top: -84px; width: 60px; height: 60px; border-radius: 50%; }
+    .rg u { border: 6px solid var(--dark); }
+    .rg s { background: var(--dark); color: var(--green); display: grid; place-items: center; }
+    .rg s svg { width: 42px; height: 42px; }
+    #rg-pkg { position: absolute; left: 310px; top: 712px; width: 460px; height: 108px; border-radius: 20px; background: var(--dark); color: var(--cream); text-align: center; font: 500 52px/104px var(--mono); letter-spacing: -0.04em; }
+  </style>
+  <div id="root" class="film on-green" data-composition-id="release-gates" data-width="1040" data-height="1200">
+    <div class="film__stage" style="--w: 960; --h: 936">
+      <div class="rg" id="rg-0" style="top: 200px"><svg class="taut"><path d="M-2000 0L180 0C265 0 235 0 320 0L760 0C845 0 815 0 900 0L3000 0" /></svg><b>Checkov</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
+      <div class="rg" id="rg-1" style="top: 440px"><svg class="taut"><path d="M-2000 0L180 0C265 0 235 0 320 0L760 0C845 0 815 0 900 0L3000 0" /></svg><b>Trivy</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
+      <div class="rg" id="rg-2" style="top: 680px"><svg class="taut"><path d="M-2000 0L180 0C265 0 235 0 320 0L760 0C845 0 815 0 900 0L3000 0" /></svg><b>OPA</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
+      <div id="rg-pkg" data-layout-allow-overflow>worker 1.8.1</div>
+    </div>
+  </div>
+  <script>
+    // the markup is the finished frame: a film leaves it, plays, and comes back to it
+    const tl = gsap.timeline({ paused: true });
+    const line = (d) => `M-2000 0L180 0C265 0 235 ${d} 320 ${d}L760 ${d}C845 ${d} 815 0 900 0L3000 0`;
+    // top edge of the package where it touches each line, and at rest under the last one
+    const touch = [92, 332, 572], SAG = 52;
+    tl.to("#rg-pkg", { y: 70, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.5);
+    tl.to(".rg s", { scale: 0, duration: 0.25, stagger: 0.05, ease: "power2.in" }, 0.5);
+    tl.set("#rg-pkg", { y: -40 - 712 }, 0.95);
+    tl.to("#rg-pkg", { y: 8 - 712, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.97);
+    // it lands on a line, the line gives a little while the check runs, then lets it through
+    touch.forEach((y, i) => {
+      const at = [1.5, 2.45, 3.4][i], go = at + 0.62;
+      tl.to("#rg-pkg", { y: y - 712, duration: 0.2, ease: "sine.in" }, at);
+      tl.to("#rg-pkg", { y: y + SAG - 712, duration: 0.36, ease: "power3.out" }, at + 0.2);
+      tl.to(`#rg-${i} .taut path`, { attr: { d: line(SAG) }, duration: 0.36, ease: "power3.out" }, at + 0.2);
+      tl.to(`#rg-${i} .taut path`, { attr: { d: line(0) }, duration: 0.7, ease: "elastic.out(1, 0.35)" }, go);
+      tl.to(`#rg-${i} s`, { scale: 1, duration: 0.4, ease: "expo.out" }, go);
+      tl.to("#rg-pkg", { y: [232, 472, 712][i] - 712, duration: 0.32, ease: "power2.out" }, go);
+    });
+    tl.to({}, { duration: 0.1 }, 4.9);
+    window.__timelines["release-gates"] = tl;
+  </script>
+</template>

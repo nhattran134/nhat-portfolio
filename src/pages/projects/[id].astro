@@ -1,6 +1,7 @@
 ---
 import Kit from '../../layouts/Kit.astro';
 import Article from '../../components/Article.astro';
+import Film from '../../components/Film.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -10,10 +11,12 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const ai = entry.data.tags.includes('AI Agents');
 ---
 
-<Kit title={`${entry.data.title}: a pipeline project by Nathan Tran`} description={entry.data.description}>
-  <Article back={{ href: '/#work', label: 'All pipeline projects' }} title={entry.data.title} meta={entry.data.tags.join(', ')} lead={entry.data.description} flow={entry.data.flow}>
+<Kit title={`${entry.data.title}: ${ai ? 'an AI agent' : 'a pipeline'} project by Nathan Tran`} description={entry.data.description}>
+  <Article back={ai ? { href: '/#agents', label: 'All AI agent projects' } : { href: '/#work', label: 'All pipeline projects' }} title={entry.data.title} meta={entry.data.tags.join(', ')} lead={entry.data.description} flow={entry.data.flow}>
+    {entry.id === 'aws-landing-zone' && <Film slot="film" name="aws" label="Accounts land on a field below a control tower, guardrails go up around each unit, a security sweep covers every account, and the blocks rise to show each unit its spend" />}
     <Content />
   </Article>
 </Kit>

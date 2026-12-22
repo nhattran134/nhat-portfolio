@@ -15,7 +15,7 @@ Secondary: hiring managers and recruiters evaluating him for senior platform eng
 Personal portfolio and blog for Nathan Tran, Senior Platform Engineer and Release Manager, who also designs governed AI agent platforms. Success is a qualified consulting inquiry through the contact form; a job conversation is the secondary success.
 
 ## Positioning
-A platform engineer who also owns the release process: pipeline architecture, cloud landing zones and release coordination (CAB, environment promotion, rollback) from one person, proven on enterprise work at Datum Consulting and FPT Software. Since late 2026 this extends to AI agent platforms: agents, tools and model calls run behind gateways that check identity outside the model, the same gate-and-approval discipline he applies to releases.
+A platform engineer who also owns the release process: pipeline architecture, cloud landing zones and release coordination (CAB, environment promotion, rollback) from one person, proven on enterprise work at Datum Consulting and FPT Software. Since late 2026 this extends to AI agent platforms: agents, tools and model calls run behind gateways that check identity outside the model, the same gate-and-approval discipline he applies to releases. From 2026-12-22 the home page leads with AI agent platforms, and the CI/CD and release work stands behind it as proof.
 
 ## Operating Context
 - Visitors usually arrive from LinkedIn (linkedin.com/in/nathantr), GitHub (github.com/nhattran134) or a direct link to nathantr.com.

@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #jv { position: absolute; inset: 0; width: 1000px; height: 800px; overflow: visible; }
+    .jv-hull { fill: var(--cream); } .jv-cabin { fill: #c6c7c1; } .jv-pane { fill: var(--dark); }
+    .jv-box rect { fill: var(--green); }
+    .jv-rib { fill: none; stroke: var(--dark); stroke-width: 6; stroke-linecap: round; }
+    .jv-rope { fill: none; stroke: var(--cream); stroke-width: 6; opacity: 0; }
+    .jv-box text, #jv-flag text { font: 700 64px var(--display); letter-spacing: -0.03em; text-anchor: middle; fill: var(--dark); }
+    #jv-flag text { font-size: 56px; opacity: 0; } #jv-flag .jv-go { opacity: 1; }
+    #jv-cloth { fill: var(--green); }
+    .jv-mast { fill: none; stroke: var(--cream); stroke-width: 10; stroke-linecap: round; }
+    .jv-sea { fill: #353848; }
+  </style>
+  <div id="root" class="film on-slate" data-composition-id="java" data-width="1256" data-height="1352">
+    <div class="film__stage" style="--w: 1000; --h: 800">
+      <svg id="jv" viewBox="0 0 1000 800">
+        <g id="jv-ship">
+          <path class="jv-mast" d="M130 380V96" />
+          <g id="jv-flag"><path id="jv-cloth" d="M135 96H372L340 144L372 192H135Z" /><text class="jv-wait" x="240" y="163">Review</text><text class="jv-go" x="240" y="163">Deploy</text></g>
+          <path class="jv-cabin" d="M72 372H224V520H72Z" /><path class="jv-pane" d="M98 404H198V444H98Z" />
+          <g class="jv-box" id="jv-c0"><path class="jv-rope" d="M398 388V-812" /><rect x="248" y="388" width="300" height="132" rx="8" /><path class="jv-rib" d="M270 410V498M526 410V498" /><text x="398" y="476">Build</text></g>
+          <g class="jv-box" id="jv-c1"><path class="jv-rope" d="M706 388V-812" /><rect x="556" y="388" width="300" height="132" rx="8" /><path class="jv-rib" d="M578 410V498M834 410V498" /><text x="706" y="476">Quality</text></g>
+          <g class="jv-box" id="jv-c2"><path class="jv-rope" d="M552 248V-952" /><rect x="402" y="248" width="300" height="132" rx="8" /><path class="jv-rib" d="M424 270V358M680 270V358" /><text x="552" y="336">Image</text></g>
+          <path class="jv-hull" d="M20 520H984L900 740H120Q48 740 20 520Z" />
+          <image href="assets/kubernetes.svg" x="122" y="546" width="92" height="92" />
+        </g>
+        <path class="jv-sea" id="jv-sea" transform="translate(0 676)" d="M-3000 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0q50 -22 100 0t100 0V900H-3000Z" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    // the markup is the finished frame: a film leaves it, plays, and comes back to it
+    const tl = gsap.timeline({ paused: true });
+    const boxes = ["#jv-c0", "#jv-c1", "#jv-c2"];
+    // the sea moves by whole waves, so it ends where it began
+    tl.to("#jv-sea", { x: -400, duration: 6.5, ease: "none" }, 0.4);
+    tl.set("#jv-sea", { x: 0 }, 6.95);
+    // the loaded ship leaves, an empty one comes in
+    tl.to("#jv-ship", { x: 2400, duration: 0.9, ease: "power2.in" }, 0.5);
+    tl.set("#jv-ship", { x: -2400 }, 1.4);
+    tl.set(boxes, { y: -1100 }, 1.4);
+    tl.set(".jv-box rect", { fill: "#f8f8f2" }, 1.4);
+    tl.set(".jv-rope", { opacity: 1 }, 1.4);
+    tl.set("#jv-flag", { y: 190, opacity: 0 }, 1.4);
+    tl.set("#jv-cloth", { fill: "#f8f8f2" }, 1.4);
+    tl.set(".jv-go", { opacity: 0 }, 1.4);
+    tl.set(".jv-wait", { opacity: 1 }, 1.4);
+    tl.to("#jv-ship", { x: 0, duration: 0.95, ease: "power3.out" }, 1.4);
+    // each stage is set down, and turns green when it holds
+    boxes.forEach((box, i) => {
+      const at = 2.2 + i * 0.7;
+      tl.to(box, { y: 0, duration: 0.6, ease: "power3.out" }, at);
+      tl.to(`${box} rect`, { fill: "#50fa7b", duration: 0.15, ease: "none" }, at + 0.55);
+      tl.to(`${box} .jv-rope`, { opacity: 0, duration: 0.15, ease: "none" }, at + 0.55);
+    });
+    // it waits for a reviewer, then goes
+    tl.to("#jv-flag", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 4.35);
+    tl.to("#jv-cloth", { fill: "#50fa7b", duration: 0.18, ease: "none" }, 5.75);
+    tl.to(".jv-wait", { opacity: 0, duration: 0.12, ease: "none" }, 5.7);
+    tl.to(".jv-go", { opacity: 1, duration: 0.14, ease: "none" }, 5.82);
+    tl.to({}, { duration: 0.1 }, 6.9);
+    window.__timelines["java"] = tl;
+  </script>
+</template>

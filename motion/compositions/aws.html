@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #aw { position: absolute; left: 0; top: 0; width: 1000px; height: 814px; overflow: visible; }
+    .lz-top { fill: var(--dark); } .lz-left { fill: #1d1f29; } .lz-right { fill: #14151c; }
+    .lz-unit { fill: var(--slate); } .lz-nest { fill: none; stroke: var(--cream); stroke-width: 3; stroke-dasharray: 12 9; }
+    .lz-pad { fill: none; stroke: var(--cream); stroke-width: 4; transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; }
+    .lz-rail path { fill: none; stroke: var(--cream); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    .lz-tower .l { fill: #c6c7c1; } .lz-tower .r { fill: #9c9e9c; } .lz-cab .t { fill: var(--slate); } .lz-cab .l { fill: #363947; } .lz-cab .r { fill: var(--dark); }
+    .lz-glass .l { fill: #3ecb63; } .lz-glass .r { fill: #2b9a49; } .lz-mast { stroke: var(--dark); stroke-width: 6; }
+    .lz-lamp { fill: var(--green); stroke: var(--dark); stroke-width: 5; }
+    .lz-acct .t { fill: var(--green); } .lz-acct .l { fill: #3ecb63; } .lz-acct .r { fill: #2b9a49; }
+    #aw-beam { fill: var(--cream); opacity: 0; }
+    .lz-name, .lz-word { font: 700 60px var(--display); letter-spacing: -0.03em; fill: var(--cream); }
+    .lz-word { opacity: 0; } #aw-w3 { fill: var(--green); }
+  </style>
+  <div id="root" class="film on-cream" data-composition-id="aws" data-width="1256" data-height="1352">
+    <div class="film__stage" style="--w: 1000; --h: 814">
+      <svg id="aw" viewBox="-500 -224 1000 814">
+        <path class="lz-top" d="M0 0L470 235L0 470L-470 235Z" />
+        <path class="lz-left" d="M-470 235L0 470V574L-470 339Z" /><path class="lz-right" d="M0 470L470 235V339L0 574Z" />
+        <path class="lz-unit" d="M-180 114L-24 192L-266 313L-422 235Z" />
+        <path class="lz-unit" d="M180 114L422 235L266 313L24 192Z" />
+        <path class="lz-unit" d="M0 204L242 325L0 446L-242 325Z" />
+        <path class="lz-nest" d="M-116 276L98 383L-2 433L-216 326Z" />
+        <clipPath id="aw-field"><path d="M0 0L470 235L0 470L-470 235Z" /></clipPath><g clip-path="url(#aw-field)"><g transform="matrix(1 .5 -1 .5 0 102)"><path id="aw-beam" d="M0 0L620 -120L620 120Z" /></g></g>
+        <path class="lz-pad" id="aw-p0" d="M-162 137L-70 183L-162 229L-254 183Z" />
+        <path class="lz-pad" id="aw-p1" d="M-284 198L-192 244L-284 290L-376 244Z" />
+        <path class="lz-pad" id="aw-p2" d="M162 137L254 183L162 229L70 183Z" />
+        <path class="lz-pad" id="aw-p3" d="M284 198L376 244L284 290L192 244Z" />
+        <path class="lz-pad" id="aw-p4" d="M0 218L92 264L0 310L-92 264Z" />
+        <path class="lz-pad" id="aw-p5" d="M122 279L214 325L122 371L30 325Z" />
+        <path class="lz-pad" id="aw-p6" d="M-122 279L-30 325L-122 371L-214 325Z" />
+        <path class="lz-pad" id="aw-p7" d="M0 340L92 386L0 432L-92 386Z" />
+        <g class="lz-tower"><path class="t" d="M0 -91L46 -68L0 -45L-46 -68Z" /><path class="l" d="M-46 -68L0 -45L0 125L-46 102Z" /><path class="r" d="M0 -45L46 -68L46 102L0 125Z" /></g><g class="lz-cab"><path class="t" d="M0 -128L88 -84L0 -40L-88 -84Z" /><path class="l" d="M-88 -84L0 -40L0 -24L-88 -68Z" /><path class="r" d="M0 -40L88 -84L88 -68L0 -24Z" /></g><g class="lz-glass"><path class="t" d="M0 -162L76 -124L0 -86L-76 -124Z" /><path class="l" d="M-76 -124L0 -86L0 -46L-76 -84Z" /><path class="r" d="M0 -86L76 -124L76 -84L0 -46Z" /></g><g class="lz-cab"><path class="t" d="M0 -182L92 -136L0 -90L-92 -136Z" /><path class="l" d="M-92 -136L0 -90L0 -78L-92 -124Z" /><path class="r" d="M0 -90L92 -136L92 -124L0 -78Z" /></g><path class="lz-mast" d="M0 -136V-188" /><circle class="lz-lamp" cx="0" cy="-190" r="10" />
+        <g class="lz-rail"><path d="M-422 209L-301 148.5L-180 88L-102 127L-24 166M-422 222L-301 161.5L-180 101L-102 140L-24 179M-422 235V209M-301 174.5V148.5M-180 114V88M-102 153V127M-24 192V166" /></g>
+        <g id="aw-a0" class="lz-acct"><path class="t" d="M-162 35L-90 71L-162 107L-234 71Z" /><path class="l" d="M-234 71L-162 107L-162 219L-234 183Z" /><path class="r" d="M-162 107L-90 71L-90 183L-162 219Z" /></g>
+        <g id="aw-a1" class="lz-acct"><path class="t" d="M-284 150L-212 186L-284 222L-356 186Z" /><path class="l" d="M-356 186L-284 222L-284 280L-356 244Z" /><path class="r" d="M-284 222L-212 186L-212 244L-284 280Z" /></g>
+        <g class="lz-rail"><path d="M-422 209L-344 248L-266 287L-145 226.5L-24 166M-422 222L-344 261L-266 300L-145 239.5L-24 179M-422 235V209M-344 274V248M-266 313V287M-145 252.5V226.5M-24 192V166" /></g>
+        <g class="lz-rail"><path d="M24 166L102 127L180 88L301 148.5L422 209M24 179L102 140L180 101L301 161.5L422 222M24 192V166M102 153V127M180 114V88M301 174.5V148.5M422 235V209" /></g>
+        <g id="aw-a2" class="lz-acct"><path class="t" d="M162 63L234 99L162 135L90 99Z" /><path class="l" d="M90 99L162 135L162 219L90 183Z" /><path class="r" d="M162 135L234 99L234 183L162 219Z" /></g>
+        <g id="aw-a3" class="lz-acct"><path class="t" d="M284 80L356 116L284 152L212 116Z" /><path class="l" d="M212 116L284 152L284 280L212 244Z" /><path class="r" d="M284 152L356 116L356 244L284 280Z" /></g>
+        <g class="lz-rail"><path d="M24 166L145 226.5L266 287L344 248L422 209M24 179L145 239.5L266 300L344 261L422 222M24 192V166M145 252.5V226.5M266 313V287M344 274V248M422 235V209" /></g>
+        <g class="lz-rail"><path d="M-242 299L-121 238.5L0 178L121 238.5L242 299M-242 312L-121 251.5L0 191L121 251.5L242 312M-242 325V299M-121 264.5V238.5M0 204V178M121 264.5V238.5M242 325V299" /></g>
+        <g id="aw-a4" class="lz-acct"><path class="t" d="M0 94L72 130L0 166L-72 130Z" /><path class="l" d="M-72 130L0 166L0 300L-72 264Z" /><path class="r" d="M0 166L72 130L72 264L0 300Z" /></g>
+        <g id="aw-a5" class="lz-acct"><path class="t" d="M122 215L194 251L122 287L50 251Z" /><path class="l" d="M50 251L122 287L122 361L50 325Z" /><path class="r" d="M122 287L194 251L194 325L122 361Z" /></g>
+        <g id="aw-a6" class="lz-acct"><path class="t" d="M-122 191L-50 227L-122 263L-194 227Z" /><path class="l" d="M-194 227L-122 263L-122 361L-194 325Z" /><path class="r" d="M-122 263L-50 227L-50 325L-122 361Z" /></g>
+        <g id="aw-a7" class="lz-acct"><path class="t" d="M0 300L72 336L0 372L-72 336Z" /><path class="l" d="M-72 336L0 372L0 422L-72 386Z" /><path class="r" d="M0 372L72 336L72 386L0 422Z" /></g>
+        <g class="lz-rail"><path d="M-242 299L-121 359.5L0 420L121 359.5L242 299M-242 312L-121 372.5L0 433L121 372.5L242 312M-242 325V299M-121 385.5V359.5M0 446V420M121 385.5V359.5M242 325V299" /></g>
+        <text class="lz-name" transform="matrix(1 .5 0 1 -436 324)">Control Tower</text>
+        <g transform="matrix(1 -.5 0 1 34 525)"><text class="lz-word" id="aw-w0">Accounts</text><text class="lz-word" id="aw-w1">Guardrails</text><text class="lz-word" id="aw-w2">Security</text><text class="lz-word" id="aw-w3" style="opacity: 1">Spend</text></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    // the markup is the finished frame: a film leaves it, plays, and comes back to it
+    const tl = gsap.timeline({ paused: true });
+    // the accounts, back to front: place on the field and the height their spend gives them
+    const accounts = [[102, 264, 112], [102, 386, 58], [264, 102, 84], [386, 102, 128], [264, 264, 134], [386, 264, 74], [264, 386, 98], [386, 386, 50]];
+    const LOW = 34;
+    const each = (fn) => accounts.forEach(([x, y, h], i) => fn(`#aw-a${i}`, i, x, y, h));
+    // the three visible faces of a block of a given height
+    const faces = (x, y, h) => {
+      const p = (dx, dy, z) => `${x + dx - y - dy} ${(x + dx + y + dy) / 2 - z}`, s = 36;
+      return { t: `M${p(-s, -s, h)}L${p(s, -s, h)}L${p(s, s, h)}L${p(-s, s, h)}Z`, l: `M${p(-s, s, h)}L${p(s, s, h)}L${p(s, s, 0)}L${p(-s, s, 0)}Z`, r: `M${p(s, s, h)}L${p(s, -s, h)}L${p(s, -s, 0)}L${p(s, s, 0)}Z` };
+    };
+    const grow = (el, x, y, h, vars, at) => Object.entries(faces(x, y, h)).forEach(([f, d]) => tl.to(`${el} .${f}`, { attr: { d }, ...vars }, at));
+    const paint = (el, [t, l, r], vars, at) => [["t", t], ["l", l], ["r", r]].forEach(([f, fill]) => tl.to(`${el} .${f}`, { fill, ...vars }, at));
+    const word = (n, at) => [0, 1, 2, 3].forEach((k) => tl.to(`#aw-w${k}`, { opacity: k === n ? 1 : 0, duration: 0.14, ease: "none" }, k === n ? at + 0.1 : at));
+
+    // the accounts lift off and the rails go down
+    each((el, i, x, y) => {
+      grow(el, x, y, LOW, { duration: 0.35, ease: "power2.inOut" }, 0.5);
+      tl.to(el, { y: -240, opacity: 0, duration: 0.4, ease: "power2.in" }, 0.7 + i * 0.03);
+    });
+    tl.to(".lz-rail", { y: 26, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.7);
+    each((el) => paint(el, ["#f8f8f2", "#c6c7c1", "#9c9e9c"], { duration: 0.01 }, 1.35));
+
+    // accounts land, each on its pad
+    word(0, 1.3);
+    tl.to(".lz-pad", { opacity: 0.55, duration: 0.2, stagger: 0.03, ease: "none" }, 1.3);
+    each((el, i) => {
+      const at = 1.5 + i * 0.12;
+      tl.to(el, { y: 0, duration: 0.5, ease: "power3.out" }, at);
+      tl.to(el, { opacity: 1, duration: 0.15, ease: "none" }, at);
+      tl.to(`#aw-p${i}`, { scale: 1.5, opacity: 0, duration: 0.5, ease: "power2.out" }, at + 0.3);
+    });
+    // guardrails go up round every unit
+    word(1, 2.95);
+    tl.to(".lz-rail", { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 3.05);
+    // the tower's beam crosses the field; what it has passed over is covered
+    word(2, 3.75);
+    tl.to("#aw-beam", { opacity: 0.4, duration: 0.15, ease: "none" }, 3.85);
+    tl.fromTo("#aw-beam", { rotation: 106, svgOrigin: "0 0" }, { rotation: -16, svgOrigin: "0 0", duration: 1.2, ease: "none", immediateRender: false }, 3.85);
+    tl.to("#aw-beam", { opacity: 0, duration: 0.15, ease: "none" }, 4.95);
+    tl.set("#aw-beam", { rotation: 0 }, 5.15);
+    each((el, i, x, y) => {
+      const angle = Math.atan2(y - 102, x - 102) * 180 / Math.PI;
+      paint(el, ["#50fa7b", "#3ecb63", "#2b9a49"], { duration: 0.18, ease: "none" }, 3.85 + (106 - angle) / 122 * 1.2);
+    });
+    // and the blocks rise to their spend
+    word(3, 5.25);
+    each((el, i, x, y, h) => grow(el, x, y, h, { duration: 0.7, ease: "back.out(1.3)" }, 5.35 + i * 0.05));
+    tl.to({}, { duration: 0.1 }, 6.9);
+    window.__timelines["aws"] = tl;
+  </script>
+</template>
