@@ -22,7 +22,7 @@ const requests = [
   <div class="wrap">
     <div class="section-head">
       <h2 id="architecture-h">How the agent platform fits together</h2>
-      <p>My design for an enterprise team on Amazon EKS. The green boxes are checks that run outside the model.</p>
+      <p>My design for an enterprise team on Amazon EKS. The boxes edged in green are checks that run outside the model.</p>
     </div>
     <div class="arch on-cream">
       <div class="arch__ask" hidden>
@@ -68,15 +68,15 @@ const requests = [
   .arch .arch__request { border-radius: 20px 20px 20px 4px; font-family: var(--font-mono); font-weight: 500; letter-spacing: -0.03em; text-align: left; }
   .arch button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
   .arch button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  @media (hover: hover) { .arch button:not([aria-pressed="true"]):hover { background: var(--p-accent); } }
+  @media (hover: hover) { .arch button:not([aria-pressed="true"]):hover { background: var(--p-inv-surface); } }
 
   .arch__stage { display: grid; gap: var(--s-2); }
   .arch__stage, .arch__end, li { scroll-margin-block: calc(var(--nav) + 4px) 4px; }
   .arch__flow { position: relative; isolation: isolate; }
   ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-3); row-gap: var(--gap); }
   li { position: relative; display: grid; align-content: center; gap: var(--s-2); padding: 10px clamp(8px, 3vw, 20px); border-radius: var(--r-md); background: var(--ink); color: var(--cream); font-size: var(--t-small); line-height: 1.4; transition: background-color .15s; }
-  .is-check { background: var(--p-accent); color: var(--ink); }
-  b { font: var(--display-weight) clamp(15px, 4.3vw, 22px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  .is-check { --mark: var(--p-accent); box-shadow: inset 0 0 0 3px var(--mark); }
+  b { color: var(--mark, inherit); font: var(--display-weight) clamp(15px, 4.3vw, 22px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
   li:nth-child(-n + 4) { grid-column: 1 / -1; }
   li:nth-child(5) { grid-area: 5 / 1 / 7; }
   li:nth-child(6) { grid-area: 5 / 2; }
@@ -93,9 +93,9 @@ const requests = [
   li > div > span { grid-area: 1 / 1; }
   li.is-on .arch__line { visibility: hidden; }
   .arch__note { font-weight: 600; }
-  .is-live li:not(.is-on) { --wire: var(--idle); background: var(--cream); color: var(--ink); box-shadow: inset 0 0 0 3px var(--idle); }
-  .is-live li.is-stop { --wire: var(--stop); background: var(--stop); color: var(--ink); }
-  li svg { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .is-live li:not(.is-on) { --wire: var(--idle); --mark: var(--ink); background: var(--cream); color: var(--ink); box-shadow: inset 0 0 0 3px var(--idle); }
+  .is-live li.is-stop { --wire: var(--stop); --mark: var(--ink); background: var(--stop); color: var(--ink); box-shadow: none; }
+  li svg { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; fill: none; stroke: var(--mark, currentColor); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
   li.is-on svg { opacity: 1; }
   li.is-stop .arch__yes, li:not(.is-stop) .arch__no { display: none; }
   .arch__end:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 90px; }

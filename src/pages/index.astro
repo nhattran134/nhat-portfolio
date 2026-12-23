@@ -28,8 +28,8 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       .hero--wide h1 { font-size: var(--t-h1); line-height: .96; }
       .hero--wide .hero__lead { max-width: 60ch; }
       .hero--wide .hero__art { flex: 1 0 200px; height: auto; margin: 0 calc(50% - 50vw); border-radius: 0; --edge: max(var(--gut), calc(50vw - var(--container) / 2)); }
-      /* the pause disc sits on the film's light grounds: its focus ring takes the dark ink there */
-      .hero__art > .film__pause:focus-visible { outline-color: var(--p-inv-ink); }
+      /* the pause disc sits on cream, then on grey: its focus ring is dark with a light line inside, so one of them shows */
+      .hero__art > button.film__pause:focus-visible { outline-color: var(--p-inv-ink); box-shadow: 0 0 0 2px var(--p-ink); }
       .hero--wide .hero__art > button.film__pause.film__pause { right: var(--edge); bottom: var(--s-6); }
       /* on a phone the film fills the band's width: the button keeps to the corner, the film sits a little higher */
       @media (max-width: 639px) {
