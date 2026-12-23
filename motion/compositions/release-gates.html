@@ -1,16 +1,16 @@
 <template>
   <style>
     /* a gate is one taut line: it bends under the package, then lets it through */
-    .taut { position: absolute; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--dark); stroke-width: 6; }
+    .taut { position: absolute; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--cream); stroke-width: 6; }
     .rg { position: absolute; left: 0; width: 960px; }
-    .rg b { position: absolute; left: 60px; top: -84px; font: 700 56px/60px var(--display); letter-spacing: -0.03em; color: var(--dark); }
+    .rg b { position: absolute; left: 60px; top: -84px; font: 700 56px/60px var(--display); letter-spacing: -0.03em; color: var(--cream); }
     .rg u, .rg s { position: absolute; right: 60px; top: -84px; width: 60px; height: 60px; border-radius: 50%; }
-    .rg u { border: 6px solid var(--dark); }
-    .rg s { background: var(--dark); color: var(--green); display: grid; place-items: center; }
+    .rg u { border: 6px solid var(--mute); }
+    .rg s { background: var(--green); color: var(--dark); display: grid; place-items: center; }
     .rg s svg { width: 42px; height: 42px; }
     #rg-pkg { position: absolute; left: 310px; top: 712px; width: 460px; height: 108px; border-radius: 20px; background: var(--dark); color: var(--cream); text-align: center; font: 500 52px/104px var(--mono); letter-spacing: -0.04em; }
   </style>
-  <div id="root" class="film on-green" data-composition-id="release-gates" data-width="1040" data-height="1200">
+  <div id="root" class="film on-slate" data-composition-id="release-gates" data-width="1040" data-height="1200">
     <div class="film__stage" style="--w: 960; --h: 936">
       <div class="rg" id="rg-0" style="top: 200px"><svg class="taut"><path d="M-2000 0L180 0C265 0 235 0 320 0L760 0C845 0 815 0 900 0L3000 0" /></svg><b>Checkov</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>
       <div class="rg" id="rg-1" style="top: 440px"><svg class="taut"><path d="M-2000 0L180 0C265 0 235 0 320 0L760 0C845 0 815 0 900 0L3000 0" /></svg><b>Trivy</b><u></u><s><svg class="tick" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></s></div>

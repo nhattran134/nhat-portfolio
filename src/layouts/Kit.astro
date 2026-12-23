@@ -64,14 +64,16 @@ const year = new Date().getFullYear();
   --t-h2: clamp(34px, 2.86vw + 22.8px, 64px);
   --t-h3: clamp(22px, .76vw + 19px, 30px);
 }
-/* the lit ground is the accent itself: green reads "passed" and "live" everywhere on the site, and it
-   takes whole areas (hero band, release stage, experience, page titles), never only a button */
+/* large areas take Dracula's Current Line; its green stays small, as in the editor: an edge, a tick,
+   a word that says "passed" or "live", and the main button */
 html[data-ground] {
-  --ground-bg: var(--p-accent); --ground-surface: color-mix(in oklab, var(--p-accent) 80%, var(--p-ink));
-  --ground-ink: var(--p-accent-ink); --ground-muted: color-mix(in oklab, var(--p-accent-ink) 82%, var(--p-accent));
-  --ground-accent: color-mix(in oklab, var(--p-accent) 72%, var(--p-accent-ink));
+  --ground-bg: var(--p-surface); --ground-surface: color-mix(in oklab, var(--p-surface) 88%, var(--p-ink));
+  --ground-ink: var(--p-ink); --ground-muted: color-mix(in oklab, var(--p-ink) 84%, var(--p-surface)); --ground-accent: var(--p-accent);
 }
-.ground-brand { --accent: var(--p-accent-ink); --accent-ink: var(--p-accent); }
+.ground-brand { --bg: var(--ground-bg); --surface: var(--ground-surface); --ink: var(--ground-ink); --muted: var(--ground-muted);
+  --action: var(--p-action); --action-ink: var(--p-action-ink); --accent: var(--p-accent); --accent-ink: var(--p-accent-ink); }
+/* the bar stays on every screen, so its button waits in grey and turns green when pointed at */
+.nav .btn--primary:not(:hover) { background: var(--p-surface); color: var(--p-ink); }
 /* UI on any ground keeps the editor's own dark: never a grey mixed out of the panel under it */
 .ui-on-ground, .stage, .panel > .stage, .mo-pc__visual--lit {
   --fx-bg: var(--p-bg); --fx-surface: var(--p-surface); --fx-ink: var(--p-ink); --fx-muted: var(--p-muted);
@@ -115,9 +117,9 @@ footer.closing .close__word { font-size: clamp(56px, 16.1vw, 234px); line-height
 <body>
 <!-- type: software (a platform engineer whose subject is developer tooling and AI agent platforms)
      deal: hero collage set wide (the headline over a full-width band), nav nav-mega, close close-word, footer footer-dark,
-     rhythm brand-band (#experience), buttons arrow, mark NT, type funnel, radius sharp, lit ground the accent;
+     rhythm brand-band (#experience), buttons arrow, mark NT, type funnel, radius sharp, lit ground the Current Line grey;
      colours from the Dracula editor theme through start.mjs brand (#282a36 ground, #44475a panels, #f8f8f2
-     text, one accent: its green #50fa7b; its purple and pink stay out, the skill bans violet)
+     text, one accent: its green #50fa7b; the landing zone blocks have sides in its Comment blue #6272a4; its purple and pink stay out, the skill bans violet)
      films: HyperFrames compositions in motion/, played live by Film.astro (hero, releases, work, agents)
      moments: pinned-chapters in #releases;
      loops: the hero film only; the others play once each time they come into view, then rest;

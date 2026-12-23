@@ -8,7 +8,7 @@
     .lz-tower .l { fill: #c6c7c1; } .lz-tower .r { fill: #9c9e9c; } .lz-cab .t { fill: var(--slate); } .lz-cab .l { fill: #363947; } .lz-cab .r { fill: var(--dark); }
     .lz-glass .l { fill: #3ecb63; } .lz-glass .r { fill: #2b9a49; } .lz-mast { stroke: var(--dark); stroke-width: 6; }
     .lz-lamp { fill: var(--green); stroke: var(--dark); stroke-width: 5; }
-    .lz-acct .t { fill: var(--green); } .lz-acct .l { fill: #3ecb63; } .lz-acct .r { fill: #2b9a49; }
+    .lz-acct .t { fill: var(--green); } .lz-acct .l { fill: #6272a4; } .lz-acct .r { fill: #4a567c; }
     #aw-beam { fill: var(--cream); opacity: 0; }
     .lz-name, .lz-word { font: 700 60px var(--display); letter-spacing: -0.03em; fill: var(--cream); }
     .lz-word { opacity: 0; } #aw-w3 { fill: var(--green); }
@@ -95,7 +95,7 @@
     tl.set("#aw-beam", { rotation: 0 }, 5.15);
     each((el, i, x, y) => {
       const angle = Math.atan2(y - 102, x - 102) * 180 / Math.PI;
-      paint(el, ["#50fa7b", "#3ecb63", "#2b9a49"], { duration: 0.18, ease: "none" }, 3.85 + (106 - angle) / 122 * 1.2);
+      paint(el, ["#50fa7b", "#6272a4", "#4a567c"], { duration: 0.18, ease: "none" }, 3.85 + (106 - angle) / 122 * 1.2);
     });
     // and the blocks rise to their spend
     word(3, 5.25);
