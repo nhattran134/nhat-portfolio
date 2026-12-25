@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tilt Cats support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help with Tilt Cats, the iPhone game where you tilt a box of cats.">
+<link rel="icon" href="/tilt-cats/icon.png">
+<link rel="stylesheet" href="/tilt-cats/style.css">
+</head>
+<body>
+<header><div>
+  <strong><img src="/tilt-cats/icon.png" alt="">Tilt Cats</strong>
+  <a href="/tilt-cats/" aria-current="page">Support</a>
+  <a href="/tilt-cats/privacy.html">Privacy</a>
+</div></header>
+<img class="cats" src="/tilt-cats/cats.png" alt="" width="228" height="46">
+<main>
+<h1>Need a hand?</h1>
+<p class="lead">Most problems with Tilt Cats have a quick fix. If yours isn't here, <a href="#write">send a message</a>.</p>
+<div class="split">
+  <div class="answers">
+    <section>
+      <h2>The cats don't roll when I tilt</h2>
+      <p>Look at the padlock at the top of the game. If it's orange, tilt is locked, so tap it to unlock.</p>
+      <p>If the box leans to one side by itself, open the menu, hold the phone the way you like to play, and tap Set level.</p>
+    </section>
+    <section>
+      <h2>Knocking does nothing</h2>
+      <p>Knock on the left or right side of the phone, not the screen or the back. Then check the phone button next to the padlock, which turns knocks on and off. A locked padlock stops knocks too.</p>
+      <p>While the cats purr, and for a moment after a cat lands, only a firm knock counts. Right after a merge, wait a moment before you knock.</p>
+    </section>
+    <section>
+      <h2>I can't feel the purr</h2>
+      <p>The cats purr when the first of them falls asleep, after about 10 seconds without being moved.</p>
+      <p>If you feel nothing, open your iPhone's Settings and check that vibration is on, under Accessibility, Touch, Vibration, and that haptics are on, under Sounds &amp; Haptics.</p>
+    </section>
+    <section>
+      <h2>There's no sound</h2>
+      <p>Check that your iPhone isn't in silent mode, then turn up the volume. Sound and Music each have their own switch in the game's menu.</p>
+    </section>
+    <section>
+      <h2>Where are my scores kept?</h2>
+      <p>Your best score and current round are saved on your iPhone. If you delete the app, they're deleted too.</p>
+    </section>
+    <section>
+      <h2>What do I need to play?</h2>
+      <p>An iPhone with iOS 17 or later. You don't need an account or an internet connection.</p>
+    </section>
+  </div>
+  <aside class="write" id="write">
+    <h2>Send a message</h2>
+    <p id="hint">Please say which iPhone and iOS version you have, and what happened.</p>
+    <form name="tilt-cats" method="POST" action="/tilt-cats/sent/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="tilt-cats">
+      <input type="hidden" name="subject" value="Tilt Cats: new message">
+      <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label for="email">Your email, for the answer</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required aria-describedby="hint"></textarea>
+      <button class="button" type="submit">Send</button>
+    </form>
+  </aside>
+</div>
+</main>
+<footer>Mochi and Cookie say hello.</footer>
+</body>
+</html>
